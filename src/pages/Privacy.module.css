@@ -5,28 +5,13 @@
   padding-bottom: 60px;
 }
 
-.eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 0.13em;
-  color: var(--color-primary);
-  font-size: 0.72rem;
-  font-weight: 800;
-  margin-bottom: 24px;
-}
-
 .title {
-  font-size: clamp(3.4rem, 8vw, 6.5rem);
-  letter-spacing: -0.08em;
-  line-height: 0.92;
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  letter-spacing: -0.02em;
+  line-height: 1.02;
   margin: 0 0 24px;
   max-width: 850px;
   color: var(--color-text);
-}
-
-.title em {
-  font-family: var(--font-editorial);
-  font-weight: 400;
-  color: var(--color-primary);
 }
 
 .heroCopy {
@@ -43,7 +28,7 @@
   align-items: center;
   margin-top: 28px;
   color: var(--color-muted);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
 }
 
 .dot {
@@ -57,17 +42,14 @@
 .toc {
   background: var(--color-bg-elevated);
   border: 1px solid var(--color-line);
-  border-left: 4px solid var(--color-primary);
+  border-left: 6px solid var(--amber);
   padding: 28px 32px;
   margin-top: 48px;
-  border-radius: 6px;
-}
+  }
 
 .tocTitle {
-  font-size: 0.72rem;
+  font-size: 0.95rem;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
   color: var(--color-primary);
   margin-bottom: 16px;
 }
@@ -93,13 +75,6 @@
   color: var(--color-primary);
 }
 
-.tocNum {
-  color: var(--color-primary);
-  font-weight: 800;
-  font-size: 0.75rem;
-  margin-right: 10px;
-}
-
 /* ── POLICY CONTENT ───────────────────────────────────────────── */
 .policyContent {
   padding-top: 40px;
@@ -116,31 +91,17 @@
   border-bottom: 0;
 }
 
-.sectionNum {
-  color: var(--color-primary);
-  font-size: 0.75rem;
-  font-weight: 800;
-  margin-bottom: 12px;
-  display: block;
-}
-
 .policySection h2 {
   font-size: clamp(1.8rem, 4vw, 2.8rem);
-  letter-spacing: -0.06em;
+  letter-spacing: -0.02em;
   line-height: 1.05;
   margin: 0 0 8px;
   color: var(--color-text);
 }
 
-.policySection h2 em {
-  font-family: var(--font-editorial);
-  font-weight: 400;
-  color: var(--color-primary);
-}
-
 .policySection h3 {
   font-size: 1.15rem;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   margin: 32px 0 10px;
   color: var(--color-text);
 }
@@ -187,17 +148,15 @@
   background: var(--color-bg-deep);
   border: 1px solid var(--color-line);
   padding: 2px 6px;
-  border-radius: 3px;
-}
+  }
 
 .policyCallout {
   background: rgba(17, 139, 54, 0.08);
   border: 1px solid rgba(17, 139, 54, 0.3);
-  border-left: 4px solid var(--color-primary);
+  border-left: 6px solid var(--amber);
   padding: 20px 24px;
   margin: 20px 0;
-  border-radius: 4px;
-  max-width: 720px;
+    max-width: 720px;
 }
 
 .policyCallout p {
@@ -222,8 +181,7 @@
   padding: 24px;
   background: var(--color-bg-elevated);
   border: 1px solid var(--color-line);
-  border-radius: 6px;
-  color: var(--color-text);
+    color: var(--color-text);
   text-decoration: none;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
@@ -234,10 +192,8 @@
 }
 
 .navLabel {
-  font-size: 0.7rem;
+  font-size: 0.95rem;
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
   color: var(--color-muted);
 }
 

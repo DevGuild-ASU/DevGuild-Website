@@ -1,189 +1,107 @@
 // @ts-check
 
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { FACEBOOK_URL } from '../data/guild.js';
 import styles from './Contact.module.css';
 
-export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: 'general',
-    message: ''
-  });
-  const [submitted, setSubmitted] = useState(false);
+/** @type {Record<string, string>} */
+const SUBJECTS = {
+  general: 'General question',
+  membership: 'Membership',
+  partnerships: 'Partnership or sponsorship',
+  privacy: 'Privacy request',
+};
 
-  const handleSubmit = (/** @type {React.FormEvent} */ e) => {
+// The site has no mail server. The form prepares the message, and the visitor
+// sends it on Facebook. It never says that a message was sent.
+export default function Contact() {
+  const [params] = useSearchParams();
+  const about = params.get('about') ?? '';
+  const [form, setForm] = useState({ name: '', subject: about in SUBJECTS ? about : 'general', message: '' });
+  const [ready, setReady] = useState('');
+  const [copied, setCopied] = useState(false);
+
+  const change = (/** @type {React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>} */ e) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
+
+  const copy = async (/** @type {string} */ text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  const prepare = (/** @type {React.FormEvent} */ e) => {
     e.preventDefault();
-    setSubmitted(true);
+    const text = `${SUBJECTS[form.subject]}\n\n${form.message.trim()}\n\nFrom: ${form.name.trim()}`;
+    setReady(text);
+    copy(text);
   };
 
   return (
     <div className={`container ${styles.contactSection}`}>
-      <div className={styles.eyebrow}>Get in touch</div>
-      <h1 className={styles.title}>
-        Let&apos;s build <em>together.</em>
-      </h1>
+      <h1 className={styles.title}>Talk to the Guild</h1>
       <p className={styles.intro}>
-        Have questions about joining DevGuild, interested in partnering on a project, or looking to sponsor our
-        hackathons? Drop us a line anytime.
+        Ask about membership, propose a project, or offer support. We answer messages on our Facebook page.
       </p>
 
       <div className={styles.contactGrid}>
-        {/* ── FORM ───────────────────────────────────────────── */}
         <div className={styles.formCard}>
-          {submitted ? (
-            <div className={styles.successMessage} role="alert">
-              <h3>Thank you for reaching out!</h3>
+          {ready ? (
+            <div className={styles.ready} role="status">
+              <h2>{copied ? 'Your message is copied' : 'Your message is ready'}</h2>
               <p>
-                We have received your message and will review it promptly. We acknowledge all inquiries within 3 business
-                days.
+                {copied ? 'Open our Facebook page and paste it in a message.' : 'Copy this text. Then open our Facebook page and paste it in a message.'}
               </p>
+              <pre>{ready}</pre>
+              <div>
+                <a className="button" href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">
+                  Open our Facebook page
+                </a>
+                <button type="button" className="textLink" onClick={() => copy(ready)}>Copy again</button>
+                <button type="button" className="textLink" onClick={() => setReady('')}>Change the message</button>
+              </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={prepare}>
               <div className={styles.formGroup}>
-                <label htmlFor="contact-name" className={styles.formLabel}>
-                  Full Name
-                </label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  required
-                  placeholder="Your name"
-                  className={styles.formInput}
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                />
+                <label htmlFor="contact-name" className={styles.formLabel}>Your name</label>
+                <input id="contact-name" name="name" type="text" autoComplete="name" required className={styles.formInput} value={form.name} onChange={change} />
               </div>
 
               <div className={styles.formGroup}>
-                <label htmlFor="contact-email" className={styles.formLabel}>
-                  Email Address
-                </label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  required
-                  placeholder="you@domain.com"
-                  className={styles.formInput}
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                />
-              </div>
-
-              <div className={styles.formGroup}>
-                <label htmlFor="contact-subject" className={styles.formLabel}>
-                  Subject
-                </label>
-                <select
-                  id="contact-subject"
-                  className={styles.formSelect}
-                  value={formData.subject}
-                  onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                >
-                  <option value="general">General Inquiry</option>
-                  <option value="membership">Membership &amp; Programs</option>
-                  <option value="partnerships">Partnerships &amp; Sponsorship</option>
-                  <option value="privacy">Privacy Request</option>
+                <label htmlFor="contact-subject" className={styles.formLabel}>Subject</label>
+                <select id="contact-subject" name="subject" className={styles.formSelect} value={form.subject} onChange={change}>
+                  {Object.entries(SUBJECTS).map(([value, label]) => (
+                    <option key={value} value={value}>{label}</option>
+                  ))}
                 </select>
               </div>
 
               <div className={styles.formGroup}>
-                <label htmlFor="contact-message" className={styles.formLabel}>
-                  Message
-                </label>
-                <textarea
-                  id="contact-message"
-                  required
-                  rows={5}
-                  placeholder="How can we help or collaborate?"
-                  className={styles.formTextarea}
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                />
+                <label htmlFor="contact-message" className={styles.formLabel}>Message</label>
+                <textarea id="contact-message" name="message" required rows={6} className={styles.formTextarea} value={form.message} onChange={change} />
               </div>
 
-              <button type="submit" className={styles.submitBtn}>
-                Send Message <span>↗</span>
-              </button>
+              <button type="submit" className={`button ${styles.submitBtn}`}>Copy message for Facebook</button>
             </form>
           )}
         </div>
 
-        {/* ── INFO & CHANNELS ────────────────────────────────── */}
         <div className={styles.infoColumn}>
           <div className={styles.infoCard}>
-            <h3>Direct Email</h3>
-            <p>For official correspondence, partnerships, or press inquiries, reach out directly:</p>
-            <a href="mailto:hello@devguild.dg" className={styles.emailLink}>
-              hello@devguild.dg
+            <h2>Facebook</h2>
+            <p>This is the fastest way to reach us. We also announce events and intakes there.</p>
+            <a className="textLink" href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">
+              Open our Facebook page
             </a>
           </div>
-
           <div className={styles.infoCard}>
-            <h3>Community Channels</h3>
-            <p>Connect with our members, mentors, and project crews on your favorite platform:</p>
-
-            <div className={styles.socialGrid}>
-              <a
-                href="https://t.me/DevGuildDG"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.socialCard}
-              >
-                <span className={styles.socialIcon} style={{ background: '#229ed9' }}>
-                  TG
-                </span>
-                <span>Telegram</span>
-              </a>
-
-              <a
-                href="https://chat.whatsapp.com/DevGuildDG"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.socialCard}
-              >
-                <span className={styles.socialIcon} style={{ background: '#25d366' }}>
-                  WA
-                </span>
-                <span>WhatsApp</span>
-              </a>
-
-              <a
-                href="https://facebook.com/DevGuildDG"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.socialCard}
-              >
-                <span className={styles.socialIcon} style={{ background: '#1877f2' }}>
-                  FB
-                </span>
-                <span>Facebook</span>
-              </a>
-
-              <a
-                href="https://m.me/DevGuildDG"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.socialCard}
-              >
-                <span
-                  className={styles.socialIcon}
-                  style={{ background: 'linear-gradient(135deg, #0078ff, #9b59b6)' }}
-                >
-                  MS
-                </span>
-                <span>Messenger</span>
-              </a>
-            </div>
-          </div>
-
-          <div className={styles.slaCard}>
-            <h4>Response Commitment</h4>
-            <p>
-              We acknowledge inquiries within <strong>3 business days</strong> and provide substantive follow-ups within{' '}
-              <strong>30 business days</strong>.
-            </p>
+            <h2>Guild room</h2>
+            <p>MIS Development Office, second floor of the Quadrangle, ASU Kalibo Campus.</p>
           </div>
         </div>
       </div>

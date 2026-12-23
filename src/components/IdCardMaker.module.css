@@ -1,0 +1,219 @@
+.section {
+  overflow: hidden;
+  background:
+    radial-gradient(rgba(56, 82, 0, 0.34) 1.3px, transparent 1.7px) 0 0 / 9px 9px,
+    linear-gradient(200deg, #c8e424, var(--lime) 55%, #86ac00);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+}
+
+.form {
+  position: relative;
+  z-index: 1;
+  margin: 72px 0;
+  padding: clamp(24px, 3.4vw, 44px);
+  background: var(--white);
+  clip-path: var(--clip-corners);
+}
+
+.form h2 {
+  font-size: clamp(2rem, 3.5vw, 3.1rem);
+  margin-bottom: 12px;
+}
+
+.form > label,
+.form legend {
+  display: block;
+  margin: 24px 0 8px;
+  padding: 0;
+  font-weight: 600;
+}
+
+.form > input {
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 14px;
+  border: 2px solid var(--ink);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 1.15rem;
+}
+
+.form > input:focus-visible {
+  outline-offset: 0;
+}
+
+.form fieldset {
+  margin-top: 24px;
+  border: 0;
+}
+
+.form legend {
+  margin-top: 0;
+}
+
+.craft {
+  display: inline-block;
+  margin: 0 8px 8px 0;
+  cursor: pointer;
+}
+
+.craft input,
+.file input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.craft span,
+.file span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 2px solid var(--color-line);
+  font-weight: 600;
+}
+
+.craft:hover span,
+.file:hover span {
+  border-color: var(--ink);
+}
+
+.craft input:checked + span {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--lime-bright);
+}
+
+.craft input:focus-visible + span,
+.file input:focus-visible + span {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.save {
+  min-height: 50px;
+  padding: 8px 24px;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.save:hover {
+  background: var(--green);
+}
+
+.file {
+  cursor: pointer;
+}
+
+.file span {
+  min-height: 50px;
+}
+
+.note {
+  margin-top: 14px;
+  color: var(--color-muted);
+}
+
+.stage {
+  --card-width: clamp(250px, 27vw, 344px);
+  position: relative;
+  align-self: stretch;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  padding: clamp(110px, 11vw, 150px) 0 72px;
+  perspective: 1100px;
+}
+
+.strap {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: clamp(110px, 11vw, 150px);
+  overflow: visible;
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 15;
+  stroke-linejoin: round;
+}
+
+.card {
+  position: relative;
+  width: var(--card-width);
+  transform-origin: 50% 0;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  filter: drop-shadow(0 26px 22px rgba(41, 60, 0, 0.35));
+}
+
+.card:active {
+  cursor: grabbing;
+}
+
+.card canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.clip {
+  position: absolute;
+  z-index: 1;
+  top: -20px;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  border-radius: 8px;
+  background: linear-gradient(#f3f5f1, #9da499);
+  box-shadow: inset 0 0 0 2px rgba(41, 44, 40, 0.35);
+}
+
+/* The light band moves when the card turns */
+.shine {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent calc(var(--shine, 50%) - 26%),
+    rgba(255, 255, 255, 0.16) calc(var(--shine, 50%) - 8%),
+    rgba(255, 244, 190, 0.5) var(--shine, 50%),
+    rgba(210, 244, 88, 0.22) calc(var(--shine, 50%) + 8%),
+    transparent calc(var(--shine, 50%) + 26%)
+  );
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .stage {
+    --card-width: min(270px, 68vw);
+    order: -1;
+    padding-bottom: 30px;
+  }
+
+  .form {
+    margin: 0 0 48px;
+  }
+}

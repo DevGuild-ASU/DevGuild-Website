@@ -7,7 +7,8 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
+  scroll-padding-top: calc(var(--header-height) + 20px);
 }
 
 body {
@@ -15,8 +16,9 @@ body {
   color: var(--color-text);
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.6;
   min-height: 100vh;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -47,8 +49,19 @@ ul, ol {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 1.2;
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+main:focus {
+  outline: none;
 }
 
 /* Global Container Utility */
@@ -57,6 +70,42 @@ h1, h2, h3, h4, h5, h6 {
   margin: 0 auto;
   padding-inline: clamp(20px, 5vw, 60px);
   width: 100%;
+}
+
+/* Global Button Utility */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 10px 24px;
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 1.06rem;
+  clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 13px, 100% 100%, 13px 100%, 0 calc(100% - 13px));
+  transition: background-color 0.2s ease;
+}
+
+.button:hover {
+  background: var(--amber);
+}
+
+/* The clip would hide an outer outline, so the focus ring goes inside */
+.button:focus-visible {
+  outline-color: var(--ink);
+  outline-offset: -6px;
+}
+
+.textLink {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.textLink:hover {
+  text-decoration-thickness: 3px;
 }
 
 /* Accessibility: Skip to Content */

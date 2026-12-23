@@ -26,7 +26,7 @@ const KNOWLEDGE_BASE = [
   },
   {
     keys: ['project', 'aquanons', 'tabang', 'handa'],
-    text: 'DevGuild highlights community-driven projects such as AQUANONS (AI Fest 2nd Place), TABANG (Disaster readiness), and HANDA 360. Visit Explore for project stories and Album for photos.'
+    text: 'DevGuild highlights community-driven projects such as AqOne (safety at sea), TABANG (flood reports), and HANDA 360 (disaster preparedness). Visit Projects for the stories and Album for photos.'
   },
   {
     keys: ['vision', 'mission', 'foundation', 'purpose'],
@@ -34,7 +34,7 @@ const KNOWLEDGE_BASE = [
   },
   {
     keys: ['contact', 'reach', 'email', 'hello'],
-    text: 'You can reach us at hello@devguild.dg or via our social channels (Telegram, WhatsApp, Facebook, Messenger) and through the Contact page.'
+    text: 'Send us a message on our Facebook page, ASU Developer\'s Guild. The Contact page has the link.'
   }
 ];
 
@@ -45,7 +45,7 @@ function getFallbackAnswer(question) {
   );
   return match
     ? match.text
-    : "I'm focused on DevGuild DG. You can ask me about joining, learning tracks, membership requirements, guild projects (AQUANONS, TABANG, HANDA 360), our mission, or contact details.";
+    : "I can only answer questions about the Guild. You can ask me about joining, learning tracks, membership requirements, guild projects (AqOne, TABANG, HANDA 360), our mission, or contact details.";
 }
 
 let messageCounter = 0;
@@ -70,18 +70,19 @@ export default function Chatbot({ isOpen, onClose }) {
   const [isLoading, setIsLoading] = useState(false);
 
   const inputRef = useRef(/** @type {HTMLInputElement | null} */ (null));
-  const messagesEndRef = useRef(/** @type {HTMLDivElement | null} */ (null));
+  const messagesRef = useRef(/** @type {HTMLDivElement | null} */ (null));
 
   useEffect(() => {
     if (isOpen) {
-      setTimeout(() => {
-        inputRef.current?.focus();
-      }, 100);
+      inputRef.current?.focus();
+      // Give the focus back to the button that opened the chat.
+      return () => document.getElementById('chat-toggle')?.focus();
     }
   }, [isOpen]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const list = messagesRef.current;
+    list?.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
   }, [messages, isLoading]);
 
   useEffect(() => {
@@ -166,13 +167,12 @@ export default function Chatbot({ isOpen, onClose }) {
   return (
     <section
       className={`${styles.chatbot} ${isOpen ? styles.open : ''}`}
-      aria-hidden={!isOpen}
-      aria-label="DevGuild AI Chat Assistant"
+      inert={!isOpen}
+      aria-label="Questions about the Guild"
     >
       <div className={styles.heading}>
         <div>
-          <span className={styles.kicker}>DEVGUILD AI</span>
-          <strong className={styles.title}>How can we build together?</strong>
+          <strong className={styles.title}>Ask about the Guild</strong>
         </div>
         <button
           type="button"
@@ -184,7 +184,7 @@ export default function Chatbot({ isOpen, onClose }) {
         </button>
       </div>
 
-      <div className={styles.messages} aria-live="polite">
+      <div ref={messagesRef} className={styles.messages} aria-live="polite">
         {messages.map(msg => (
           <div
             key={msg.id}
@@ -197,10 +197,9 @@ export default function Chatbot({ isOpen, onClose }) {
         ))}
         {isLoading && (
           <div className={`${styles.message} ${styles.messageAi}`}>
-            Thinking...
+            One moment
           </div>
         )}
-        <div ref={messagesEndRef} />
       </div>
 
       <div className={styles.prompts}>
@@ -221,8 +220,8 @@ export default function Chatbot({ isOpen, onClose }) {
           ref={inputRef}
           type="text"
           className={styles.input}
-          aria-label="Ask DevGuild AI"
-          placeholder="Ask about DevGuild DG..."
+          aria-label="Your question"
+          placeholder="Type your question"
           value={inputText}
           onChange={e => setInputText(e.target.value)}
           autoComplete="off"

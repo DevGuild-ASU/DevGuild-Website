@@ -4,20 +4,11 @@ import Slider from '../components/Slider.jsx';
 import styles from './Album.module.css';
 
 export default function Album() {
-  const featuredSlides = [
-    { src: `${import.meta.env.BASE_URL}photos/featured-cover.jpg`, alt: 'DevGuild DG featured cover 1' },
-    { src: `${import.meta.env.BASE_URL}photos/featured-cover-2.jpg`, alt: 'DevGuild DG featured cover 2' },
-    { src: `${import.meta.env.BASE_URL}photos/featured-cover-3.jpg`, alt: 'DevGuild DG featured cover 3' }
-  ];
-
   const libraryItems = [
-    { src: `${import.meta.env.BASE_URL}photos/acquaintance-party.png`, alt: 'DevGuild DG members collaborating outdoors', label: 'Community sessions' },
-    { src: `${import.meta.env.BASE_URL}photos/featured-cover.jpg`, alt: 'Students presenting a project', label: 'Project showcases' },
-    { src: `${import.meta.env.BASE_URL}photos/featured-cover-2.jpg`, alt: 'Technology event finalists', label: 'Milestones' },
-    { src: `${import.meta.env.BASE_URL}photos/acquaintance-party.png`, alt: 'Guild members learning together', label: 'Build days' },
-    { src: `${import.meta.env.BASE_URL}photos/handa360/finalists-photo.jpg`, alt: 'Developer event', label: 'Partners and events' },
-    { src: `${import.meta.env.BASE_URL}photos/featured-cover.jpg`, alt: 'DevGuild community', label: 'Guild memories' },
-    { src: `${import.meta.env.BASE_URL}photos/handa/handa-presentation.jpg`, alt: 'Handa 360 project presentation', label: 'Handa 360', href: '#handa-album' }
+    { src: `${import.meta.env.BASE_URL}photos/acquaintance-party.webp`, alt: 'Members sit in a circle outdoors at the acquaintance party', label: 'Acquaintance party, August 2026' },
+    { src: `${import.meta.env.BASE_URL}photos/aquanons/ai-fest-team.jpg`, alt: 'The AQUANONS team in front of the AI Fest banner', label: 'AQUANONS at AI Fest 2026' },
+    { src: `${import.meta.env.BASE_URL}photos/featured-cover-2.jpg`, alt: 'Finalist poster of team TABANG', label: 'TABANG, KomsaiHack finalist' },
+    { src: `${import.meta.env.BASE_URL}photos/featured-cover-3.jpg`, alt: 'Finalist poster of The Vibe Coders 67', label: 'The Vibe Coders 67, KomsaiHack finalist' }
   ];
 
   const aquanonsSlides = [
@@ -47,48 +38,25 @@ export default function Album() {
 
   return (
     <div>
-      {/* ── FEATURED COVER CAROUSEL ───────────────────────────── */}
-      <section className={styles.featuredSection} aria-label="Featured Cover Carousel">
-        <Slider
-          slides={featuredSlides}
-          aspectRatio="1.46 / 1"
-          ariaLabel="Featured covers"
-        />
-      </section>
-
       {/* ── ALBUM LIBRARY ─────────────────────────────────────── */}
       <section className={styles.librarySection} aria-labelledby="library-heading">
         <h1 id="library-heading" className={styles.libraryTitle}>
-          Album <em>library.</em>
+          Photo album
         </h1>
 
         <div className={styles.galleryGrid}>
-          {libraryItems.map((item, idx) => {
-            const CardTag = item.href ? 'a' : 'div';
-            const linkProps = item.href ? { href: item.href } : {};
-
-            return (
-              <CardTag
-                key={`${item.label}-${idx}`}
-                className={styles.galleryCard}
-                {...linkProps}
-              >
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  className={styles.galleryImage}
-                  loading="lazy"
-                />
-                <span className={styles.galleryLabel}>{item.label}</span>
-              </CardTag>
-            );
-          })}
+          {libraryItems.map((item) => (
+            <figure key={item.label} className={styles.galleryCard}>
+              <img src={item.src} alt={item.alt} className={styles.galleryImage} />
+              <figcaption className={styles.galleryLabel}>{item.label}</figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
       {/* ── AQUANONS ALBUM ────────────────────────────────────── */}
       <section className={styles.projectAlbumSection} aria-labelledby="aquanons-album-title">
-        <div className={`${styles.albumHeading} ${styles.headingBlue}`}>
+        <div className={styles.albumHeading}>
           <h2 id="aquanons-album-title">AQUANONS</h2>
         </div>
         <Slider
@@ -100,7 +68,7 @@ export default function Album() {
 
       {/* ── TABANG ALBUM ──────────────────────────────────────── */}
       <section className={styles.projectAlbumSection} aria-labelledby="tabang-album-title">
-        <div className={`${styles.albumHeading} ${styles.headingGreen}`}>
+        <div className={styles.albumHeading}>
           <h2 id="tabang-album-title">TABANG</h2>
         </div>
         <Slider
@@ -116,7 +84,7 @@ export default function Album() {
         id="handa-album"
         aria-labelledby="handa-album-title"
       >
-        <div className={`${styles.albumHeading} ${styles.headingGreen}`}>
+        <div className={styles.albumHeading}>
           <h2 id="handa-album-title">HANDA 360</h2>
         </div>
         <Slider

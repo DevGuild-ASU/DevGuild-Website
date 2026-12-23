@@ -20,7 +20,7 @@ import styles from './Slider.module.css';
  */
 export default function Slider({
   slides,
-  autoplay = true,
+  autoplay = false,
   interval = 4000,
   aspectRatio = '16 / 10',
   showArrows = true,
@@ -147,7 +147,7 @@ export default function Slider({
       )}
 
       {showDots && totalSlides > 1 && (
-        <div className={styles.dotsWrapper} role="tablist" aria-label="Slides navigation">
+        <div className={styles.dotsWrapper} aria-label="Slides navigation">
           {slides.map((_, index) => (
             <button
               key={`dot-${index}`}
@@ -155,8 +155,7 @@ export default function Slider({
               className={`${styles.dot} ${index === currentIndex ? styles.dotActive : ''}`}
               onClick={() => goToSlide(index)}
               aria-label={`Go to slide ${index + 1}`}
-              aria-selected={index === currentIndex}
-              role="tab"
+              aria-current={index === currentIndex}
             />
           ))}
         </div>

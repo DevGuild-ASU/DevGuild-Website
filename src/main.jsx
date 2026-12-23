@@ -5,6 +5,11 @@ import { createRoot } from 'react-dom/client'
 
 import { BrowserRouter } from 'react-router-dom';
 
+import '@fontsource-variable/saira/wdth.css';
+import '@fontsource-variable/saira/wdth-italic.css';
+import '@fontsource/barlow/latin-400.css';
+import '@fontsource/barlow/latin-600.css';
+
 import './styles/variables.css';
 import './styles/reset.css';
 
@@ -16,7 +21,7 @@ if (root == null) throw new Error("`root` not present!");
 
 createRoot(root).render(
   <StrictMode>
-    <BrowserRouter basename="/DevGuild-Website">
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <App />
     </BrowserRouter>
   </StrictMode>,

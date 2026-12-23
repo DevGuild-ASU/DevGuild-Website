@@ -1,52 +1,40 @@
-/* ── DESIGN SYSTEM TOKENS ────────────────────────────────────────── */
+/* ── DESIGN TOKENS ─────────────────────────────────────────────────
+   Source: the Guild member ID. Near-white card, charcoal bands,
+   lime and amber accents, and the dark green of the crest for text. */
 :root {
-  /* Brand / Primary */
-  --color-primary: #118b36;
-  --color-primary-dark: #086323;
-  --color-primary-glow: rgba(17, 139, 54, 0.55);
+  --paper: #f8f9f8;
+  --white: #ffffff;
+  --ink: #292c28;
+  --lime: #9bc303;
+  --lime-bright: #d2f458;
+  --amber: #ffb31f;
+  --green: #086323;
+
+  /* Text and fills */
+  --color-primary: var(--green);
+  --color-primary-dark: #05491a;
+  --color-primary-glow: rgba(8, 99, 35, 0.22);
+  --color-blue: #0c6496;
 
   /* Surfaces */
-  --color-bg: #0d0d0d;
-  --color-bg-elevated: #111111;
-  --color-bg-deep: #161616;
-  --color-card: #0a0a0a;
-  --color-border: #1e1e1e;
-  --color-text: #e8e8e8;
-  --color-muted: #888888;
-  --color-line: #222222;
+  --color-bg: var(--paper);
+  --color-bg-elevated: var(--white);
+  --color-bg-deep: #eff2ea;
+  --color-card: var(--white);
+  --color-border: #cdd3c6;
+  --color-line: #cdd3c6;
+  --color-text: var(--ink);
+  --color-muted: #50574e;
 
-  /* Accents */
-  --color-accent-bright: #35c76a;
-  --color-accent: #55d77d;
-  --color-accent-light: #aaffbe;
-  --color-accent-light-glow: #bfffd0;
-  --color-blue: #1689c9;
-  --color-bright-blue: #0078ff;
+  /* Type */
+  --font-sans: 'Barlow', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Saira Variable', 'Arial Black', Arial, sans-serif;
 
-  /* Social */
-  --color-telegram: #229ed9;
-  --color-whatsapp: #25d366;
-  --color-facebook: #1877f2;
-  --color-messenger: linear-gradient(135deg, #0078ff, #9b59b6);
-
-  /* Typography */
-  --font-sans: 'DM Sans', Inter, system-ui, -apple-system, sans-serif;
-  --font-display: 'Oswald', sans-serif;
-  --font-editorial: Georgia, serif;
-
-  /* Backward-compatible aliases */
-  --red: var(--color-primary);
-  --red-dk: var(--color-primary-dark);
-  --red-glow: var(--color-primary-glow);
-  --green: var(--color-primary);
-  --glow: var(--color-primary-glow);
-  --bg: var(--color-bg);
-  --bg2: var(--color-bg-elevated);
-  --bg3: var(--color-bg-deep);
-  --panel: var(--color-bg-elevated);
-  --card: var(--color-card);
-  --border: var(--color-border);
-  --text: var(--color-text);
-  --muted: var(--color-muted);
-  --line: var(--color-line);
+  /* The clipped corner from the ID nameplate */
+  --cut: 18px;
+  --clip-corners: polygon(
+    0 0, calc(100% - var(--cut)) 0, 100% var(--cut),
+    100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))
+  );
+  --header-height: 72px;
 }

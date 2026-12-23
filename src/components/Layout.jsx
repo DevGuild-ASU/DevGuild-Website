@@ -1,30 +1,41 @@
 // @ts-check
 
-import { useState, useEffect } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import Header from './Header.jsx';
-import Footer from './Footer.jsx';
+import { GUILD_NAME } from '../data/guild.js';
 import Chatbot from './Chatbot.jsx';
-import PageLoader from './PageLoader.jsx';
+import Footer from './Footer.jsx';
+import Header from './Header.jsx';
+
+/** @type {Record<string, string>} */
+const TITLES = {
+  '/': 'Learn, build, serve',
+  '/explore': 'Projects',
+  '/album': 'Album',
+  '/about': 'About',
+  '/contact': 'Contact',
+  '/privacy': 'Privacy',
+};
 
 export default function Layout() {
   const [chatbotOpen, setChatbotOpen] = useState(false);
-  const location = useLocation();
+  const { pathname, hash } = useLocation();
+  const main = useRef(/** @type {HTMLElement | null} */ (null));
+  const firstPage = useRef(pathname);
+  const closeChatbot = useCallback(() => setChatbotOpen(false), []);
 
-  // Scroll to top or scroll to hash on route / hash change
   useEffect(() => {
-    if (location.hash) {
-      const id = location.hash.replace('#', '');
-      const element = document.getElementById(id);
-      if (element) {
-        setTimeout(() => {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }, 100);
-        return;
-      }
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [location.pathname, location.hash]);
+    document.title = `${TITLES[pathname] ?? 'Page not found'} | ${GUILD_NAME}`;
+    // Tell a screen reader about the new page, but not on the first load.
+    if (firstPage.current !== pathname) main.current?.focus({ preventScroll: true });
+    firstPage.current = '';
+  }, [pathname]);
+
+  useEffect(() => {
+    const target = hash ? document.getElementById(hash.slice(1)) : null;
+    if (target) target.scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname, hash]);
 
   return (
     <>
@@ -32,20 +43,15 @@ export default function Layout() {
         Skip to main content
       </a>
 
-      <PageLoader />
+      <Header chatbotOpen={chatbotOpen} onToggleChatbot={() => setChatbotOpen((open) => !open)} />
 
-      <Header onToggleChatbot={() => setChatbotOpen(prev => !prev)} />
-
-      <main id="main-content" tabIndex={-1}>
+      <main id="main-content" ref={main} tabIndex={-1}>
         <Outlet />
       </main>
 
       <Footer />
 
-      <Chatbot
-        isOpen={chatbotOpen}
-        onClose={() => setChatbotOpen(false)}
-      />
+      <Chatbot isOpen={chatbotOpen} onClose={closeChatbot} />
     </>
   );
 }

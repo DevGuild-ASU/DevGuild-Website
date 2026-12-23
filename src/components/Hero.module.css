@@ -1,0 +1,171 @@
+.track {
+  height: 400svh;
+}
+
+.stage {
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100svh - var(--header-height));
+  min-height: 520px;
+  overflow: hidden;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas[hidden] {
+  display: none;
+}
+
+.crest {
+  position: absolute;
+  top: 50%;
+  right: 14%;
+  width: 26vw;
+  height: auto;
+  transform: translateY(-50%);
+}
+
+.copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  width: min(1280px, 100%);
+  margin: auto;
+  padding: 24px clamp(20px, 5vw, 60px);
+  pointer-events: none;
+}
+
+.copy a {
+  pointer-events: auto;
+}
+
+.motto {
+  font-size: clamp(3.6rem, min(8.4vw, 17svh), 8.4rem);
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+.lit,
+.dim {
+  display: block;
+  transition: color 0.35s ease;
+}
+
+.dim {
+  color: #cfd5c8;
+}
+
+.lit > span {
+  padding-right: 0.08em;
+  background: linear-gradient(var(--lime), var(--lime)) 0 74% / 0 0.2em no-repeat;
+  transition: background-size 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.lit > .marked {
+  background-size: 100% 0.2em;
+}
+
+.texts {
+  display: grid;
+  max-width: 31rem;
+  margin: 24px 0 26px;
+  font-size: clamp(1.08rem, 1.5vw, 1.28rem);
+  line-height: 1.5;
+}
+
+.texts > div {
+  grid-area: 1 / 1;
+  transition: opacity 0.3s ease, transform 0.4s ease;
+}
+
+.hidden {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.shown {
+  opacity: 1;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+}
+
+.place {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  margin: -40px 0 0 2px;
+  padding: 2px 12px 3px;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 600;
+}
+
+/* Less motion: one screen, all three texts in the page flow */
+.still {
+  height: auto;
+}
+
+.still .stage {
+  position: relative;
+  top: 0;
+  height: auto;
+  min-height: calc(100svh - var(--header-height));
+}
+
+.still .copy {
+  min-height: calc(100svh - var(--header-height));
+}
+
+.still .texts {
+  gap: 14px;
+  font-size: 1.08rem;
+}
+
+.still .texts > div {
+  grid-area: auto;
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 860px) {
+  .copy {
+    justify-content: flex-end;
+    padding-bottom: 30px;
+  }
+
+  .motto {
+    font-size: min(15.5vw, 11svh);
+  }
+
+  .texts {
+    margin: 14px 0 18px;
+  }
+
+  .crest {
+    top: 24px;
+    right: 50%;
+    width: 34vw;
+    transform: translateX(50%);
+  }
+
+  .still .copy {
+    padding-top: calc(37svh + 40px);
+  }
+}

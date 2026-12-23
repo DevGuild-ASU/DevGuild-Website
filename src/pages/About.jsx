@@ -6,13 +6,9 @@ import styles from './About.module.css';
 export default function About() {
   return (
     <div className={`container ${styles.aboutSection}`}>
-      <div className={styles.eyebrow}>Who we are</div>
-      <h1 className={styles.title}>
-        Built with purpose.<br />
-        <em>Designed to last.</em>
-      </h1>
+      <h1 className={styles.title}>Built with purpose. Designed to last.</h1>
       <p className={styles.intro}>
-        DevGuild DG is a student developer community at Aklan State University (ASU). We develop people,
+        The ASU Developers’ Guild is the student developer community of Aklan State University in Kalibo. We develop people,
         practices, and technology with a long-term commitment to responsible innovation, mentorship, and practical craftsmanship.
       </p>
 
@@ -20,9 +16,9 @@ export default function About() {
       <div className={styles.visionMissionGrid}>
         <article className={styles.card}>
           <span className={styles.cardBadge}>Vision</span>
-          <h3>A forge for developers who build a better world.</h3>
+          <h2>A forge for developers who build a better world.</h2>
           <p>
-            DevGuild DG aspires to be a forge of ethical, collaborative, and technically excellent developers who
+            The ASU Developers’ Guild aspires to be a forge of ethical, collaborative, and technically excellent developers who
             create lasting value through technology. We seek to build a durable legacy of knowledge and community
             that equips future generations to lead with skill, integrity, and imagination.
           </p>
@@ -34,9 +30,9 @@ export default function About() {
 
         <article className={styles.card}>
           <span className={styles.cardBadge}>Mission</span>
-          <h3>Turning potential into meaningful contribution.</h3>
+          <h2>Turning potential into meaningful contribution.</h2>
           <p>
-            DevGuild DG complements academic learning by cultivating a community where students and aspiring
+            The ASU Developers’ Guild complements academic learning by cultivating a community where students and aspiring
             developers grow into capable, responsible, and professional practitioners through mentorship, hands-on
             projects, and a shared commitment to ethical practice.
           </p>
@@ -49,12 +45,11 @@ export default function About() {
 
       {/* ── STRATEGIC GOALS ──────────────────────────────────── */}
       <div className={styles.goalsHeading}>
-        <span className={styles.cardBadge}>Strategic goals</span>
+        <h2>Our goals</h2>
       </div>
 
       <div className={styles.goalsGrid}>
         <article className={styles.goalCard}>
-          <span className={styles.goalNum}>01</span>
           <h3>Professional and technical excellence</h3>
           <ul>
             <li>
@@ -73,7 +68,6 @@ export default function About() {
         </article>
 
         <article className={styles.goalCard}>
-          <span className={styles.goalNum}>02</span>
           <h3>A collaborative and inclusive community</h3>
           <ul>
             <li>
@@ -86,7 +80,6 @@ export default function About() {
         </article>
 
         <article className={styles.goalCard}>
-          <span className={styles.goalNum}>03</span>
           <h3>Technology for the common good</h3>
           <ul>
             <li>Ensure Guild projects contribute positively to society and meet high ethical standards.</li>
@@ -98,7 +91,6 @@ export default function About() {
         </article>
 
         <article className={styles.goalCard}>
-          <span className={styles.goalNum}>04</span>
           <h3>Long-term sustainability and legacy</h3>
           <ul>
             <li>
@@ -119,11 +111,11 @@ export default function About() {
         <h2>Ready to build with us?</h2>
         <p>Explore our projects, join upcoming build sessions, or connect with our community organizers.</p>
         <div className={styles.ctaActions}>
-          <Link to="/explore" className={styles.btnPrimary}>
-            Explore Projects <span>↗</span>
+          <Link to="/explore" className="button">
+            See our projects
           </Link>
-          <Link to="/contact" className={styles.btnSecondary}>
-            Contact Us
+          <Link to="/contact" className="button">
+            Contact us
           </Link>
         </div>
       </div>
