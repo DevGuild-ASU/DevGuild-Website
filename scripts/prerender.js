@@ -10,7 +10,6 @@
 //   GOOGLE_SITE_VERIFICATION   Code from Google Search Console.
 
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { dirname } from 'node:path';
 import { FACEBOOK_URL, GUILD_NAME, NOT_FOUND, PAGES, render } from '../.prerender/entry-server.js';
 
 const DIST = new URL('../dist/', import.meta.url);
@@ -26,7 +25,7 @@ const escape = (/** @type {string} */ text) =>
 
 const write = async (/** @type {string} */ file, /** @type {string} */ text) => {
   const url = new URL(file, DIST);
-  await mkdir(dirname(url.pathname), { recursive: true });
+  await mkdir(new URL('.', url), { recursive: true });
   await writeFile(url, text);
 };
 

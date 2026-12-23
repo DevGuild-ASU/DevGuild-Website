@@ -41,7 +41,7 @@ DevGuild-Website/
     ├── entry-server.jsx           # Entry point for the ready-made HTML (build only)
     ├── App.jsx                    # Routes
     ├── data/
-    │   ├── guild.js               # Teams, projects and results
+    │   ├── guild.js               # Officers, teams, projects and results
     │   └── pages.js               # Title and description of each page
     ├── components/                # Layout, header, footer, hero, ID card maker, slider, chat
     ├── swarm/                     # 3D triangle scene of the home page (WebGL2)
