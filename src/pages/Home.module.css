@@ -175,6 +175,36 @@
   font-size: 1.35rem;
 }
 
+/* ── BOOTH ────────────────────────────────────────────────────── */
+.booth {
+  padding-bottom: clamp(64px, 8vw, 112px);
+}
+
+.boothVideo {
+  aspect-ratio: 1.9;
+  clip-path: polygon(0 0, calc(100% - 60px) 0, 100% 60px, 100% 100%, 0 100%);
+}
+
+.boothText {
+  position: relative;
+  width: min(34rem, 100%);
+  margin: -120px 0 0 auto;
+  padding: clamp(24px, 3vw, 40px);
+  background: var(--white);
+  box-shadow: inset 0 8px 0 var(--amber);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%);
+}
+
+.boothText h2 {
+  margin-bottom: 14px;
+  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+}
+
+.boothText p {
+  margin-bottom: 14px;
+  font-size: 1.14rem;
+}
+
 /* ── JOIN AND QUESTIONS ───────────────────────────────────────── */
 .join {
   display: grid;
@@ -343,6 +373,16 @@
 
   .more {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .boothVideo {
+    --toggle-bottom: 42px;
+    aspect-ratio: 1.45;
+  }
+
+  .boothText {
+    width: calc(100% - 20px);
+    margin-top: -28px;
   }
 
   .visitPhoto {

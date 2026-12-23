@@ -1,6 +1,7 @@
 // @ts-check
 
 import Slider from '../components/Slider.jsx';
+import { video } from '../data/guild.js';
 import styles from './Album.module.css';
 
 export default function Album() {
@@ -54,6 +55,22 @@ export default function Album() {
             </figure>
           ))}
         </div>
+      </section>
+
+      {/* ── BOOTH VIDEO ───────────────────────────────────────── */}
+      <section className={styles.projectAlbumSection} id="booth" aria-labelledby="booth-album-title">
+        <div className={styles.albumHeading}>
+          <h2 id="booth-album-title">Guild booth, Paindis-indis 2026</h2>
+        </div>
+        <video
+          className={styles.video}
+          src={video('guild-booth.mp4')}
+          poster={video('guild-booth.webp')}
+          aria-label="Guild booth at Paindis-indis 2026, without sound"
+          preload="none"
+          controls
+          playsInline
+        />
       </section>
 
       {/* ── Aquanons ALBUM ────────────────────────────────────── */}

@@ -8,6 +8,9 @@ export const AQONE_URL = 'https://aqone-web.onrender.com/';
 /** @param {string} path */
 export const photo = (path) => `${import.meta.env.BASE_URL}photos/${path}`;
 
+/** @param {string} path */
+export const video = (path) => `${import.meta.env.BASE_URL}video/${path}`;
+
 /** Recognitions in 2026, oldest first. `top` marks a first place. */
 export const RESULTS = [
   { result: 'Top 4', project: 'Handa360', event: 'KomsaiHack: RiskReady, UP Visayas', date: 'March' },
@@ -27,7 +30,8 @@ export const RESULTS = [
 
 /**
  * Projects with a photo or a drawing. `how` and `more` are only on the
- * Projects page. The drawings (art-*.svg) are our own.
+ * Projects page. `clip` is a silent loop in public/video that replaces the photo,
+ * and `video` is the full version. The drawings (art-*.svg) are our own.
  */
 export const PROJECTS = [
   {
@@ -73,6 +77,19 @@ export const PROJECTS = [
     home: true,
   },
   {
+    id: 'starcrop',
+    name: 'StarCrop',
+    team: 'Young Sprouts',
+    text: 'StarCrop puts weather, constellations and farming guidance in one app for farmers.',
+    how: 'Point the phone at the sky to identify a constellation, such as Orion, which Filipino tradition calls Balatik. The app then links the sky and the weather to the work on the farm. It is made to work offline.',
+    more: 'The team competed at the DOST RSTW Student Startup Competition in Kalibo.',
+    outcome: 'Competed at the DOST RSTW Student Startup Competition',
+    image: 'home-starcrop.webp',
+    alt: 'The StarCrop and Seamly teams show their apps on two phones at TechNest Aklan.',
+    credit: 'DOST-STII',
+    home: true,
+  },
+  {
     id: 'cyberguild',
     name: 'CyberGuild',
     team: 'CyberGuild',
@@ -85,6 +102,19 @@ export const PROJECTS = [
     home: true,
   },
   {
+    id: 'seamly',
+    name: 'Seamly',
+    team: 'ByteSeam',
+    text: 'Seamly uses one selfie to suggest your clothing size, your best colors and the cuts that suit you.',
+    how: 'It is an Android app with a camera scan. The team also plans a tool for stores, so that you can use the same profile when you shop there.',
+    more: 'Seamly is a prototype. The team competed at the DOST RSTW Student Startup Competition in Kalibo.',
+    outcome: 'Competed at the DOST RSTW Student Startup Competition',
+    image: 'home-seamly.webp',
+    alt: 'Two students hold the phones with StarCrop and Seamly, next to their teammates.',
+    credit: 'DOST-STII',
+    home: true,
+  },
+  {
     id: 'tabang',
     name: 'Tabang',
     team: 'Team Tabang',
@@ -92,7 +122,21 @@ export const PROJECTS = [
     more: 'The team built it at KomsaiHack 2026: RiskReady, at UP Visayas. It finished in the top 6.',
     outcome: 'Top 6 at KomsaiHack 2026',
     image: 'home-tabang.webp',
-    alt: 'Students gather around a laptop. One student points to a whiteboard.',
+    alt: 'Finalist poster of KomsaiHack 2026 with the five members of Tabang.',
+    home: true,
+  },
+  {
+    id: 'can-clash',
+    name: 'Can Clash',
+    team: 'Guild members',
+    text: 'Can Clash is a multiplayer arena game inspired by tumbang preso. Knock down the can, get your slipper, and run back before the Taya tags you.',
+    how: 'Up to five players join on one local network. The game has seven characters and three arenas, and it is made in Godot for Windows.',
+    more: 'It is a prototype. The video shows an earlier version.',
+    outcome: 'Gameplay from the prototype',
+    image: '',
+    alt: 'Can Clash gameplay: players throw slippers at a can and run back.',
+    clip: 'can-clash-loop',
+    video: 'can-clash',
     home: true,
   },
   {
@@ -105,28 +149,6 @@ export const PROJECTS = [
     image: 'home-handa.webp',
     alt: 'A student presents a slide with the Handa360 app on a phone.',
     logo: 'handa.webp',
-  },
-  {
-    id: 'starcrop',
-    name: 'StarCrop',
-    team: 'Young Sprouts',
-    text: 'StarCrop puts weather, constellations and farming guidance in one app for farmers.',
-    how: 'Point the phone at the sky to identify a constellation, such as Orion, which Filipino tradition calls Balatik. The app then links the sky and the weather to the work on the farm. It is made to work offline.',
-    more: 'The team competed at the DOST RSTW Student Startup Competition in Kalibo.',
-    outcome: 'Competed at the DOST RSTW Student Startup Competition',
-    image: 'art-starcrop.svg',
-    alt: 'Drawing: the constellation Orion above the rows of a farm at night.',
-  },
-  {
-    id: 'seamly',
-    name: 'Seamly',
-    team: 'ByteSeam',
-    text: 'Seamly uses one selfie to suggest your clothing size, your best colors and the cuts that suit you.',
-    how: 'It is an Android app with a camera scan. The team also plans a tool for stores, so that you can use the same profile when you shop there.',
-    more: 'Seamly is a prototype. The team competed at the DOST RSTW Student Startup Competition in Kalibo.',
-    outcome: 'Competed at the DOST RSTW Student Startup Competition',
-    image: 'art-seamly.svg',
-    alt: 'Drawing: a shirt with measuring lines, next to a tape measure and five colors.',
   },
   {
     id: 'tetrue-lite',
@@ -145,5 +167,4 @@ export const PROJECTS = [
 /** Projects without a picture yet. */
 export const MORE_PROJECTS = [
   { name: 'GasUp365', text: 'Drivers scan the price board of a fuel station and share it on a live map. Other drivers use the map to compare prices in Kalibo.', outcome: 'Consolation prize at Ready, Spark, Charge' },
-  { name: 'Can Clash', text: 'Can Clash is an arena game inspired by tumbang preso. Play it with friends or against bots.' },
 ];

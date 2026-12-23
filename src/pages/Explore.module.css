@@ -26,6 +26,8 @@
 }
 
 .story:nth-of-type(even) .photo {
+  --toggle-left: auto;
+  --toggle-right: 14px;
   margin-left: auto;
   clip-path: polygon(60px 0, 100% 0, 100% 100%, 0 100%, 0 60px);
 }
@@ -63,6 +65,15 @@
 
 .text p {
   margin-bottom: 14px;
+}
+
+/* The full video of a project, inside the nameplate */
+.video {
+  display: block;
+  width: 100%;
+  margin: 18px 0 8px;
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
 }
 
 .text .team,
@@ -112,6 +123,7 @@
   }
 
   .photo {
+    --toggle-bottom: 62px;
     width: 100%;
     aspect-ratio: 1.45;
   }

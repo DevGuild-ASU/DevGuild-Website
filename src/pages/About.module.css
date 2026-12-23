@@ -21,6 +21,22 @@
   margin-bottom: 56px;
 }
 
+.film {
+  margin: 0 0 64px;
+}
+
+.film video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0b0b0b;
+}
+
+.film figcaption {
+  margin-top: 12px;
+  color: var(--color-muted);
+}
+
 .visionMissionGrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

@@ -1,6 +1,7 @@
 // @ts-check
 
 import { Link } from 'react-router-dom';
+import { video } from '../data/guild.js';
 import styles from './About.module.css';
 
 export default function About() {
@@ -11,6 +12,19 @@ export default function About() {
         The ASU Developers’ Guild is the student developer community of Aklan State University in Kalibo. We develop people,
         practices, and technology with a long-term commitment to responsible innovation, mentorship, and practical craftsmanship.
       </p>
+
+      {/* ── GUILD VIDEO ──────────────────────────────────────── */}
+      <figure className={styles.film}>
+        <video
+          src={video('guild-promo.mp4')}
+          poster={video('guild-promo.webp')}
+          aria-label="Video about the Guild, with narration and captions"
+          preload="none"
+          controls
+          playsInline
+        />
+        <figcaption>Meet the Guild in four minutes. The video has sound and captions.</figcaption>
+      </figure>
 
       {/* ── VISION & MISSION ─────────────────────────────────── */}
       <div className={styles.visionMissionGrid}>

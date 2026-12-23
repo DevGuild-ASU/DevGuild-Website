@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import HalftonePhoto from '../components/HalftonePhoto.jsx';
 import Hero from '../components/Hero.jsx';
 import IdCardMaker from '../components/IdCardMaker.jsx';
+import LoopVideo from '../components/LoopVideo.jsx';
 import { FACEBOOK_URL, MORE_PROJECTS, photo, PROJECTS, RESULTS } from '../data/guild.js';
 import styles from './Home.module.css';
 
@@ -57,7 +58,11 @@ export default function Home() {
         {PROJECTS.filter((project) => project.home).map((project) => (
           <article key={project.id} className={styles.project}>
             <div className={styles.frame}>
-              <HalftonePhoto className={styles.photo} src={photo(project.image)} alt={project.alt} />
+              {project.clip ? (
+                <LoopVideo className={styles.photo} name={project.clip} label={project.alt} />
+              ) : (
+                <HalftonePhoto className={styles.photo} src={photo(project.image)} alt={project.alt} />
+              )}
               <p className={styles.outcome}>{project.outcome}</p>
             </div>
             <div className={styles.about}>
@@ -85,6 +90,22 @@ export default function Home() {
           ))}
         </ul>
         <Link className="button" to="/explore">See all projects</Link>
+      </section>
+
+      <section className={`container ${styles.booth}`} aria-labelledby="booth-title">
+        <LoopVideo
+          className={styles.boothVideo}
+          name="guild-booth-loop"
+          label="Visitors play games and look at projects in the Guild booth."
+        />
+        <div className={styles.boothText}>
+          <h2 id="booth-title">Side Quest: Guild Unlocked</h2>
+          <p>
+            For four days at Paindis-indis 2026, we opened our room to all students. They tried our projects
+            and played in our tournaments.
+          </p>
+          <Link className="textLink" to="/album#booth">Watch the full booth video</Link>
+        </div>
       </section>
 
       <IdCardMaker />

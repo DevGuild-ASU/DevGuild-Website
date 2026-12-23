@@ -71,6 +71,13 @@
   padding: 0 24px 88px;
 }
 
+.video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
+}
+
 .albumHeading {
   margin: 0 0 22px;
 }

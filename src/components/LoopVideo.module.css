@@ -1,0 +1,33 @@
+.clip {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.clip video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.toggle {
+  position: absolute;
+  /* A page can move the button when something covers this corner. */
+  bottom: var(--toggle-bottom, 14px);
+  left: var(--toggle-left, 14px);
+  right: var(--toggle-right, auto);
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  background: var(--ink);
+  color: var(--white);
+  font: 600 1rem var(--font-sans);
+  cursor: pointer;
+}
+
+.toggle:hover {
+  background: var(--lime);
+  color: var(--ink);
+}

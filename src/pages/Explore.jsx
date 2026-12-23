@@ -2,7 +2,8 @@
 
 import { Link } from 'react-router-dom';
 import HalftonePhoto from '../components/HalftonePhoto.jsx';
-import { MORE_PROJECTS, photo, PROJECTS } from '../data/guild.js';
+import LoopVideo from '../components/LoopVideo.jsx';
+import { MORE_PROJECTS, photo, PROJECTS, video } from '../data/guild.js';
 import styles from './Explore.module.css';
 
 export default function Explore() {
@@ -15,7 +16,11 @@ export default function Explore() {
 
       {PROJECTS.map((story) => (
         <article key={story.id} id={story.id} className={styles.story}>
-          <HalftonePhoto className={styles.photo} src={photo(story.image)} alt={story.alt} />
+          {story.clip ? (
+            <LoopVideo className={styles.photo} name={story.clip} label={story.alt} />
+          ) : (
+            <HalftonePhoto className={styles.photo} src={photo(story.image)} alt={story.alt} />
+          )}
           <div className={styles.text}>
             {story.logo && <img className={styles.logo} src={photo(story.logo)} alt="" />}
             <h2>{story.name}</h2>
@@ -27,6 +32,20 @@ export default function Explore() {
                 {story.team !== story.name && <>Built by {story.team}. </>}
                 {story.credit && <>Photo: {story.credit}.</>}
               </p>
+            )}
+            {story.video && (
+              <>
+                <video
+                  className={styles.video}
+                  src={video(`${story.video}.mp4`)}
+                  poster={video(`${story.video}.webp`)}
+                  aria-label={`${story.name}: full video, without sound`}
+                  preload="none"
+                  controls
+                  playsInline
+                />
+                <p className={styles.team}>Full video, 3 minutes, without sound.</p>
+              </>
             )}
             {story.link && (
               <a className="textLink" href={story.link} target="_blank" rel="noopener noreferrer">
