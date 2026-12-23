@@ -1,7 +1,7 @@
 // @ts-check
 
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 
 import { BrowserRouter } from 'react-router-dom';
 
@@ -19,10 +19,14 @@ const root = document.getElementById('root');
 
 if (root == null) throw new Error("`root` not present!");
 
-createRoot(root).render(
+const app = (
   <StrictMode>
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <App />
     </BrowserRouter>
-  </StrictMode>,
-)
+  </StrictMode>
+);
+
+// The build puts ready-made HTML in the page. The dev server does not.
+if (root.firstElementChild) hydrateRoot(root, app);
+else createRoot(root).render(app);

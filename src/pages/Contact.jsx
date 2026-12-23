@@ -1,6 +1,6 @@
 // @ts-check
 
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { FACEBOOK_URL } from '../data/guild.js';
 import styles from './Contact.module.css';
@@ -13,12 +13,16 @@ const SUBJECTS = {
   privacy: 'Privacy request',
 };
 
+const noChanges = () => () => {};
+
 // The site has no mail server. The form prepares the message, and the visitor
 // sends it on Facebook. It never says that a message was sent.
 export default function Contact() {
   const [params] = useSearchParams();
-  const about = params.get('about') ?? '';
-  const [form, setForm] = useState({ name: '', subject: about in SUBJECTS ? about : 'general', message: '' });
+  // The ready-made HTML does not know the address, so it starts without a subject.
+  const about = useSyncExternalStore(noChanges, () => params.get('about') ?? '', () => '');
+  const [form, setForm] = useState({ name: '', subject: '', message: '' });
+  const subject = form.subject || (about in SUBJECTS ? about : 'general');
   const [ready, setReady] = useState('');
   const [copied, setCopied] = useState(false);
 
@@ -36,7 +40,7 @@ export default function Contact() {
 
   const prepare = (/** @type {React.FormEvent} */ e) => {
     e.preventDefault();
-    const text = `${SUBJECTS[form.subject]}\n\n${form.message.trim()}\n\nFrom: ${form.name.trim()}`;
+    const text = `${SUBJECTS[subject]}\n\n${form.message.trim()}\n\nFrom: ${form.name.trim()}`;
     setReady(text);
     copy(text);
   };
@@ -74,7 +78,7 @@ export default function Contact() {
 
               <div className={styles.formGroup}>
                 <label htmlFor="contact-subject" className={styles.formLabel}>Subject</label>
-                <select id="contact-subject" name="subject" className={styles.formSelect} value={form.subject} onChange={change}>
+                <select id="contact-subject" name="subject" className={styles.formSelect} value={subject} onChange={change}>
                   {Object.entries(SUBJECTS).map(([value, label]) => (
                     <option key={value} value={value}>{label}</option>
                   ))}

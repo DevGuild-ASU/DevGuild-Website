@@ -31,47 +31,59 @@ npm run preview
 
 ```
 DevGuild-Website/
-├── .github/workflows/deploy.yml   # GitHub Actions automated deployment workflow
-├── index.html                     # Vite HTML entry with fonts & SPA redirect script
-├── package.json                   # React 19, React Router, Vite, Oxlint
-├── vite.config.js                 # Vite base path configuration (/DevGuild-Website/)
-├── public/
-│   ├── 404.html                   # SPA redirect for GitHub Pages routing
-│   ├── favicon.svg                # DevGuild icon
-│   └── photos/                    # Migrated and optimized project and community photos
+├── render.yaml                    # Settings for Render (static site)
+├── index.html                     # HTML template; the build fills in the head and body
+├── vite.config.js                 # BASE_PATH sets the folder of the site (default: /)
+├── scripts/prerender.js           # Writes ready-made HTML, sitemap.xml and robots.txt
+├── public/                        # Photos, icons and share.jpg (link preview picture)
 └── src/
-    ├── main.jsx                   # Entry point with BrowserRouter & global CSS tokens
-    ├── App.jsx                    # Nested route definitions inside Layout
-    ├── styles/
-    │   ├── variables.css          # Semantic design tokens (dark theme)
-    │   └── reset.css              # Reset, typography, accessibility skip-to-content
-    ├── components/
-    │   ├── Layout.jsx             # Layout shell (Header, Footer, Chatbot, PageLoader)
-    │   ├── Header.jsx             # Sticky navigation, logo shimmer, hamburger, AI trigger
-    │   ├── Footer.jsx             # Social links, site navigation, copyright
-    │   ├── PageLoader.jsx         # Smooth intro animation (sessionStorage-aware)
-    │   ├── Chatbot.jsx            # Floating AI assistant with offline knowledge fallback
-    │   └── Slider.jsx             # Touch/swipe/keyboard responsive carousel component
-    └── pages/
-        ├── Home.jsx               # Landing page (Hero, Purpose, Features, Programs, FAQ, Join)
-        ├── Explore.jsx            # Two-column layout (Projects, Tools, Series, AQUANONS story)
-        ├── Album.jsx              # Featured carousel, photo library, project sliders
-        ├── About.jsx              # Mission, Vision, Strategic Goals
-        ├── Contact.jsx            # Contact form, social channels, response SLAs
-        ├── Privacy.jsx            # 11-section privacy policy with anchor table of contents
-        └── NotFound.jsx           # 404 fallback page
+    ├── main.jsx                   # Entry point in the browser
+    ├── entry-server.jsx           # Entry point for the ready-made HTML (build only)
+    ├── App.jsx                    # Routes
+    ├── data/
+    │   ├── guild.js               # Teams, projects and results
+    │   └── pages.js               # Title and description of each page
+    ├── components/                # Layout, header, footer, hero, ID card maker, slider, chat
+    ├── swarm/                     # 3D triangle scene of the home page (WebGL2)
+    ├── styles/                    # Design tokens and reset
+    └── pages/                     # Home, Explore, Album, About, Contact, Privacy, NotFound
 ```
 
 ---
 
 ## 🎨 Design System
 
-- **Theme:** Dark theme only.
-- **Typography:** DM Sans (Body, buttons), Oswald (Headings, tags), Georgia (Italic editorial accents).
-- **CSS Strategy:** CSS Modules for component-level isolation + semantic tokens in `variables.css`.
+- **Look:** The Guild member ID. Near-white, charcoal, lime and amber, with clipped corners.
+- **Typography:** Saira (headings) and Barlow (text).
+- **CSS Strategy:** CSS Modules for each component, and tokens in `variables.css`.
 
 ---
 
 ## 🚢 Deployment
 
-Automated via GitHub Actions (`.github/workflows/deploy.yml`) on every push to `main`. SPA routing on GitHub Pages is handled via `public/404.html` and script decode in `index.html`.
+### Render
+
+Create a **Static Site** on Render with these settings:
+
+| Setting | Value |
+|---|---|
+| Name | `asu-devguild` (gives `asu-devguild.onrender.com`) |
+| Build command | `npm ci && npm run build` |
+| Publish directory | `dist` |
+
+Do not add a rewrite rule from `/*` to `/index.html`.
+Each page has its own HTML file, and an unknown address must give a 404.
+
+Render gives the address of the site to the build.
+For a custom domain, set the environment variable `SITE_URL`.
+For Google Search Console, set `GOOGLE_SITE_VERIFICATION` to the code from the HTML tag.
+
+### GitHub Pages
+
+A push to `main` still deploys to GitHub Pages through `.github/workflows/deploy.yml`.
+After the move to Render, set the repository variable `MOVED_TO` to the new address and run the workflow again.
+The old site then only forwards visitors and search engines to the new one.
+
+### Add a page
+
+Add the route in `App.jsx`, and add the page to `src/data/pages.js`.

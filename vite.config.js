@@ -1,8 +1,9 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// https://vite.dev/config/
+// The site is at the root of its address. A host that puts it in a folder
+// (GitHub Pages) sets BASE_PATH, for example /DevGuild-Website/
 export default defineConfig({
-  base: '/DevGuild-Website/',
+  base: process.env.BASE_PATH ?? '/',
   plugins: [react()],
 })

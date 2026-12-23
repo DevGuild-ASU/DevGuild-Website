@@ -12,5 +12,5 @@ const subscribe = (/** @type {() => void} */ onChange) => {
 
 /** True when the visitor asked their device for less motion. */
 export function useReducedMotion() {
-  return useSyncExternalStore(subscribe, () => window.matchMedia(QUERY).matches);
+  return useSyncExternalStore(subscribe, () => window.matchMedia(QUERY).matches, () => false);
 }
