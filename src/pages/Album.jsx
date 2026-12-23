@@ -14,13 +14,15 @@ export default function Album() {
     { src: 'aquanons/ai-fest-team.jpg', alt: 'The Aquanons team in front of the AI Fest banner', label: 'Aquanons, 2nd place at AI Fest, August' },
     { src: 'events/aspire.webp', alt: 'The Aquanons team holds its certificate at the ASPIRE Demo Day', label: 'AqOne, most innovative at DTI ASPIRE, September' },
     { src: 'events/csfest.webp', alt: 'The Poultri team holds its certificates at CS-Fest', label: 'Poultri, 3rd place at CS-Fest 2.0, September' },
+    { src: 'home-technest.webp', alt: 'Guild teams, faculty and DOST guests in front of the TechNest sign', label: 'Guild teams with DOST at TechNest Aklan, October' },
     { src: 'events/rstw-aqone.webp', alt: 'The Aquanons team and the judges on the stage of the RSTW competition', label: 'AqOne, champion at DOST RSTW, October' },
     { src: 'poultri-award.webp', alt: 'The Poultri team holds its second place check on stage', label: 'Poultri, 2nd place at DOST RSTW, October' },
     { src: 'events/enactus.webp', alt: 'Members and their coach in front of the Enactus Philippines stage', label: 'AqOne at the Enactus Nationals, Manila, October' },
     { src: 'events/psc.webp', alt: 'The AqOne and AniHub teams hold their plaques and medals', label: 'AqOne and AniHub at Philippine Startup Challenge XI, October' },
     { src: 'home-cyberguild.webp', alt: 'The CyberGuild team and its coaches hold their certificates', label: 'CyberGuild, Top 5 at HackForGov 5, October' },
     { src: 'events/techtalk.webp', alt: 'The Poultri team shows its certificates for best pitch deck and best pitcher', label: 'Poultri, two awards at TechTalk, October' },
-    { src: 'home-technest.webp', alt: 'Guild teams, faculty and DOST guests in front of the TechNest sign', label: 'Guild teams with DOST at TechNest Aklan, October' },
+    { src: 'events/slingshot-pitch.webp', alt: 'A member pitches AqOne on the stage of DTI Online Slingshot', label: 'AqOne pitch at DTI Online Slingshot Region 6, October' },
+    { src: 'events/slingshot-group.webp', alt: 'Members, their coach and other startup founders in front of the Online Slingshot banner', label: 'Aklan startups at DTI Online Slingshot Region 6, October' },
   ];
 
   const gasupSlides = [
@@ -40,7 +42,10 @@ export default function Album() {
     { src: `${import.meta.env.BASE_URL}photos/aquanons/team-portrait.jpg`, alt: 'Aquanons team portrait' },
     { src: `${import.meta.env.BASE_URL}photos/aquanons/project-poster.jpg`, alt: 'Aquanons project poster at AI Fest 2026' },
     { src: photo('events/aspire-pod.webp'), alt: 'A member shows the AqOne boat device at the ASPIRE Demo Day' },
-    { src: photo('events/aspire-whiteboard.webp'), alt: 'A member explains AqOne on a whiteboard at the ASPIRE Demo Day' }
+    { src: photo('events/aspire-whiteboard.webp'), alt: 'A member explains AqOne on a whiteboard at the ASPIRE Demo Day' },
+    { src: photo('events/slingshot-close.webp'), alt: 'A member speaks about fishers during the AqOne pitch at DTI Online Slingshot' },
+    { src: photo('events/slingshot-mentor.webp'), alt: 'Members and their coach talk with other participants at DTI Online Slingshot' },
+    { src: photo('events/slingshot-stage.webp'), alt: 'Startups and mentors on the MentorMatch 2026 stage at DTI Online Slingshot' }
   ];
 
   const tabangSlides = [

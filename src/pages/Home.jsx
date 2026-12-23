@@ -40,7 +40,7 @@ export default function Home() {
             ))}
           </ul>
           <p className={styles.alsoPitched}>
-            In October, we also pitched AqOne at DTI Online Slingshot Region 6 in Iloilo City.
+            In October, we also pitched AqOne at DTI Online Slingshot Region 6 and MentorMatch in Iloilo City.
           </p>
           <figure className={styles.visit}>
             <HalftonePhoto
