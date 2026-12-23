@@ -11,6 +11,30 @@ export const photo = (path) => `${import.meta.env.BASE_URL}photos/${path}`;
 /** @param {string} path */
 export const video = (path) => `${import.meta.env.BASE_URL}video/${path}`;
 
+/** Current executive staff. The first one, the President, gets the wide nameplate. */
+export const EXECUTIVE_STAFF = [
+  { name: 'Lenard Angelo A. Olajay', role: 'President' },
+  { name: 'Rodjie Arthur P. Ausan', role: 'Executive Secretary' },
+  { name: 'Terrance Evan I. Clark', role: 'Chief Technology Officer' },
+  { name: 'Rod Michael I. Contado', role: 'Chief Human Resources Officer' },
+  { name: 'Doreen Kay P. Lachica', role: 'Chief Creatives Officer' },
+  { name: 'Matter Leouise T. Marte', role: 'Chief Operating Officer' },
+  { name: 'Daniel Joseph R. Orlina', role: 'Chief Network and Externals Officer' },
+  { name: 'Kristian L. Regidor', role: 'Chief Community Development Officer' },
+  { name: 'Rance Ashriel R. Sabino', role: 'Chief Finance Officer' },
+];
+
+/** The senior members, who form the Council. */
+export const SENIOR_MEMBERS = [
+  'Aldrin Kyle Delfin',
+  'Lance Kyle F. Ebue',
+  'Jade N. Salvador',
+  'Nadah Isidro',
+  'Arnold R. Paghunasan',
+  'John Emmanuel T. Suante',
+  'Ralph Xavier Z. Macabante',
+];
+
 /** Recognitions in 2026, oldest first. `top` marks a first place. */
 export const RESULTS = [
   { result: 'Top 4', project: 'Handa360', event: 'KomsaiHack: RiskReady, UP Visayas', date: 'March' },

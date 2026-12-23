@@ -111,6 +111,146 @@
   margin-top: 10px;
 }
 
+.people {
+  margin-bottom: 64px;
+}
+
+.people h2 {
+  margin-bottom: 28px;
+  font-size: 2.1rem;
+}
+
+.staff {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* The nameplate and role band from the ID. The two rows line up across a line of plates. */
+.staff li {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  gap: 0;
+  padding: 2px;
+  background: var(--ink);
+  clip-path: var(--clip-corners);
+}
+
+.staff strong {
+  padding: 28px 20px 24px;
+  background: var(--white);
+  clip-path: polygon(0 0, calc(100% - var(--cut) + 1px) 0, 100% calc(var(--cut) - 1px), 100% 100%, 0 100%);
+  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.staff span {
+  padding: 12px 20px 14px;
+  color: var(--white);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.staff li:first-child {
+  grid-column: 1 / -1;
+}
+
+.staff li:first-child strong {
+  padding-block: 40px 32px;
+  background: var(--lime);
+  color: var(--ink);
+  font-size: clamp(1.9rem, 4.4vw, 3.4rem);
+  letter-spacing: -0.02em;
+}
+
+.staff li:first-child span {
+  font-size: 1.14rem;
+}
+
+/* Equal plates with the green and amber of the crest as borders, because large areas of
+   both strain the eyes. The heading takes two of the nine cells. */
+.council {
+  margin-bottom: 64px;
+  padding: clamp(24px, 4vw, 48px);
+  --edge: 2px;
+  --fill: var(--color-bg-deep);
+  background: var(--green);
+}
+
+/* A clip cuts off a normal border, so the color behind the fill makes the border */
+.council,
+.council li {
+  position: relative;
+  isolation: isolate;
+  clip-path: var(--clip-corners);
+}
+
+.council::before,
+.council li::before {
+  --inner-cut: calc(var(--cut) - var(--edge) * 0.59);
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: var(--edge);
+  background: var(--fill);
+  clip-path: polygon(
+    0 0, calc(100% - var(--inner-cut)) 0, 100% var(--inner-cut),
+    100% 100%, var(--inner-cut) 100%, 0 calc(100% - var(--inner-cut))
+  );
+}
+
+.councilGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 20px;
+}
+
+.councilHead {
+  grid-column: span 2;
+  align-self: center;
+}
+
+.councilHead h2 {
+  color: var(--color-primary);
+  margin-bottom: 12px;
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  letter-spacing: -0.02em;
+}
+
+.councilHead p {
+  max-width: 28rem;
+  color: var(--color-muted);
+  font-size: 1.14rem;
+}
+
+.council ul {
+  display: contents;
+}
+
+.council li {
+  --edge: 4px;
+  --fill: var(--white);
+  display: flex;
+  align-items: center;
+  min-height: 132px;
+  padding: 24px;
+  background: var(--amber);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.3vw, 1.85rem);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
 .ctaBox {
   padding: 56px 32px;
   background: var(--lime);
@@ -149,11 +289,38 @@
   .goalsGrid {
     grid-template-columns: 1fr;
   }
+
+  .staff {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .councilGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .councilHead {
+    grid-column: auto;
+  }
 }
 
 @media (max-width: 560px) {
   .aboutSection {
     padding-top: 50px;
     padding-bottom: 60px;
+  }
+
+  .staff {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .councilGrid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    gap: 12px;
+  }
+
+  .councilHead {
+    margin-bottom: 12px;
   }
 }

@@ -26,7 +26,7 @@ export const PAGES = [
   {
     path: '/about',
     title: `About us | ${GUILD_NAME}`,
-    description: 'The mission, vision and goals of the student developer organization of Aklan State University in Kalibo.',
+    description: 'The mission, vision, goals and officers of the student developer organization of Aklan State University in Kalibo.',
   },
   {
     path: '/contact',
