@@ -1,17 +1,32 @@
 // @ts-check
 
 import Slider from '../components/Slider.jsx';
-import { video } from '../data/guild.js';
+import { photo, video } from '../data/guild.js';
 import styles from './Album.module.css';
 
 export default function Album() {
+  // Oldest first
   const libraryItems = [
-    { src: `${import.meta.env.BASE_URL}photos/acquaintance-party.webp`, alt: 'Members sit in a circle outdoors at the acquaintance party', label: 'Acquaintance party, August 2026' },
-    { src: `${import.meta.env.BASE_URL}photos/aquanons/ai-fest-team.jpg`, alt: 'The Aquanons team in front of the AI Fest banner', label: 'Aquanons at AI Fest 2026' },
-    { src: `${import.meta.env.BASE_URL}photos/featured-cover-2.jpg`, alt: 'Finalist poster of team Tabang', label: 'Tabang, KomsaiHack finalist' },
-    { src: `${import.meta.env.BASE_URL}photos/featured-cover-3.jpg`, alt: 'Finalist poster of The Vibe Coders 67', label: 'The Vibe Coders 67, KomsaiHack finalist' },
-    { src: `${import.meta.env.BASE_URL}photos/poultri-award.webp`, alt: 'The Poultri team holds its second place check on stage', label: 'Poultri, 2nd place at DOST RSTW' },
-    { src: `${import.meta.env.BASE_URL}photos/home-cyberguild.webp`, alt: 'The CyberGuild team and its coaches hold their certificates', label: 'CyberGuild, Top 5 at HackForGov 5' }
+    { src: 'featured-cover-3.jpg', alt: 'Finalist poster of The Vibe Coders 67', label: 'Handa360, Top 4 at KomsaiHack, March' },
+    { src: 'featured-cover-2.jpg', alt: 'Finalist poster of team Tabang', label: 'Tabang, Top 6 at KomsaiHack, March' },
+    { src: 'events/gasup.webp', alt: 'The five members of GasUp365 answer questions on stage', label: 'GasUp365 at Ready, Spark, Charge, May' },
+    { src: 'acquaintance-party.webp', alt: 'Members sit in a circle outdoors at the acquaintance party', label: 'Acquaintance party, August' },
+    { src: 'aquanons/ai-fest-team.jpg', alt: 'The Aquanons team in front of the AI Fest banner', label: 'Aquanons, 2nd place at AI Fest, August' },
+    { src: 'events/aspire.webp', alt: 'The Aquanons team holds its certificate at the ASPIRE Demo Day', label: 'AqOne, most innovative at DTI ASPIRE, September' },
+    { src: 'events/csfest.webp', alt: 'The Poultri team holds its certificates at CS-Fest', label: 'Poultri, 3rd place at CS-Fest 2.0, September' },
+    { src: 'events/rstw-aqone.webp', alt: 'The Aquanons team and the judges on the stage of the RSTW competition', label: 'AqOne, champion at DOST RSTW, October' },
+    { src: 'poultri-award.webp', alt: 'The Poultri team holds its second place check on stage', label: 'Poultri, 2nd place at DOST RSTW, October' },
+    { src: 'events/enactus.webp', alt: 'Members and their coach in front of the Enactus Philippines stage', label: 'AqOne at the Enactus Nationals, Manila, October' },
+    { src: 'events/psc.webp', alt: 'The AqOne and AniHub teams hold their plaques and medals', label: 'AqOne and AniHub at Philippine Startup Challenge XI, October' },
+    { src: 'home-cyberguild.webp', alt: 'The CyberGuild team and its coaches hold their certificates', label: 'CyberGuild, Top 5 at HackForGov 5, October' },
+    { src: 'events/techtalk.webp', alt: 'The Poultri team shows its certificates for best pitch deck and best pitcher', label: 'Poultri, two awards at TechTalk, October' },
+    { src: 'home-technest.webp', alt: 'Guild teams, faculty and DOST guests in front of the TechNest sign', label: 'Guild teams with DOST at TechNest Aklan, October' },
+  ];
+
+  const gasupSlides = [
+    { src: photo('events/gasup-stage.webp'), alt: 'The GasUp365 team in front of the Ready, Spark, Charge screen' },
+    { src: photo('events/gasup-work.webp'), alt: 'The GasUp365 team at its table with laptops during the hackathon' },
+    { src: photo('events/gasup-poster.webp'), alt: 'Poster of GasUp365 at the Ready, Spark, Charge Hackathon 2026' },
   ];
 
   const aquanonsSlides = [
@@ -23,7 +38,9 @@ export default function Album() {
     { src: `${import.meta.env.BASE_URL}photos/aquanons/ai-fest-selfie.jpg`, alt: 'Aquanons team selfie at AI Fest 2026' },
     { src: `${import.meta.env.BASE_URL}photos/aquanons/ai-fest-team.jpg`, alt: 'Aquanons team at the AI Fest venue' },
     { src: `${import.meta.env.BASE_URL}photos/aquanons/team-portrait.jpg`, alt: 'Aquanons team portrait' },
-    { src: `${import.meta.env.BASE_URL}photos/aquanons/project-poster.jpg`, alt: 'Aquanons project poster at AI Fest 2026' }
+    { src: `${import.meta.env.BASE_URL}photos/aquanons/project-poster.jpg`, alt: 'Aquanons project poster at AI Fest 2026' },
+    { src: photo('events/aspire-pod.webp'), alt: 'A member shows the AqOne boat device at the ASPIRE Demo Day' },
+    { src: photo('events/aspire-whiteboard.webp'), alt: 'A member explains AqOne on a whiteboard at the ASPIRE Demo Day' }
   ];
 
   const tabangSlides = [
@@ -44,13 +61,13 @@ export default function Album() {
       {/* ── ALBUM LIBRARY ─────────────────────────────────────── */}
       <section className={styles.librarySection} aria-labelledby="library-heading">
         <h1 id="library-heading" className={styles.libraryTitle}>
-          Photo album
+          Photo album 2026
         </h1>
 
         <div className={styles.galleryGrid}>
-          {libraryItems.map((item) => (
+          {libraryItems.map((item, index) => (
             <figure key={item.label} className={styles.galleryCard}>
-              <img src={item.src} alt={item.alt} className={styles.galleryImage} />
+              <img src={photo(item.src)} alt={item.alt} className={styles.galleryImage} loading={index < 4 ? 'eager' : 'lazy'} />
               <figcaption className={styles.galleryLabel}>{item.label}</figcaption>
             </figure>
           ))}
@@ -95,6 +112,15 @@ export default function Album() {
           aspectRatio="1.46 / 1"
           ariaLabel="Tabang project photo gallery"
         />
+      </section>
+
+      {/* ── GasUp365 ALBUM ────────────────────────────────────── */}
+      <section className={styles.projectAlbumSection} aria-labelledby="gasup-album-title">
+        <div className={styles.albumHeading}>
+          <h2 id="gasup-album-title">GasUp365</h2>
+        </div>
+        <Slider slides={gasupSlides} aspectRatio="1.46 / 1" ariaLabel="GasUp365 photo gallery" />
+        <p className={styles.credit}>Photos: Society of Multimedia Artists.</p>
       </section>
 
       {/* ── Handa360 ALBUM ───────────────────────────────────── */}

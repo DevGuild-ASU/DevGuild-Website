@@ -89,6 +89,11 @@
   
 }
 
+.credit {
+  margin-top: 14px;
+  color: var(--color-muted);
+}
+
 /* ── RESPONSIVE ───────────────────────────────────────────────── */
 @media (max-width: 860px) {
   .galleryGrid {

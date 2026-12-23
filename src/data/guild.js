@@ -15,8 +15,8 @@ export const video = (path) => `${import.meta.env.BASE_URL}video/${path}`;
 export const RESULTS = [
   { result: 'Top 4', project: 'Handa360', event: 'KomsaiHack: RiskReady, UP Visayas', date: 'March' },
   { result: 'Top 6', project: 'Tabang', event: 'KomsaiHack: RiskReady, UP Visayas', date: 'March' },
-  { result: 'Consolation prize', project: 'GasUp365', event: 'Ready, Spark, Charge', date: 'May' },
-  { result: '2nd place', project: 'AqOne', event: 'AI Hackathon at AI Fest, school category, Iloilo City', date: 'August' },
+  { result: 'Consolation prize', project: 'GasUp365', event: 'Ready, Spark, Charge, Central Philippine University, Iloilo City', date: 'May' },
+  { result: '2nd place', project: 'AqOne', event: 'AI Hackathon at AI Fest, 47 school teams, Iloilo City', date: 'August' },
   { result: 'Most innovative', project: 'AqOne', event: 'DTI ASPIRE Startup Bootcamp, Kalibo', date: 'September' },
   { result: '3rd, best pitch', project: 'Poultri', event: 'CS-Fest 2.0 School-Based Startup Challenge, two awards', date: 'September' },
   { result: 'Champion', project: 'AqOne', event: 'DOST RSTW Student Startup Competition, Kalibo', date: 'October', top: true },
