@@ -133,6 +133,28 @@
   font-size: 1rem;
 }
 
+.moreTitle {
+  margin-bottom: 18px;
+  font-size: 1.6rem;
+}
+
+.more {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0 32px;
+  margin-bottom: 28px;
+}
+
+.more li {
+  padding: 18px 0 26px;
+  border-top: 2px solid var(--ink);
+}
+
+.more h4 {
+  margin-bottom: 6px;
+  font-size: 1.35rem;
+}
+
 /* ── JOIN AND QUESTIONS ───────────────────────────────────────── */
 .join {
   display: grid;
@@ -297,6 +319,10 @@
 
   .project:nth-of-type(even) .frame {
     order: 0;
+  }
+
+  .more {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .frame {

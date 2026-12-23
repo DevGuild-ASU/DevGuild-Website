@@ -148,7 +148,7 @@ export default function Privacy() {
             </li>
             <li>
               <strong>Event coordination:</strong> sending session invitations, RSVP confirmations, schedule reminders,
-              and post-event follow-ups for workshops, hackathons (such as AQUANONS, TABANG, and Handa 360), and community meetups.
+              and post-event follow-ups for workshops, hackathons (such as Aquanons, Tabang, and Handa360), and community meetups.
             </li>
             <li>
               <strong>Mentorship matching:</strong> pairing members with mentors based on stated learning goals, skill

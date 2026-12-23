@@ -65,6 +65,33 @@
   margin-bottom: 14px;
 }
 
+.text .team,
+.more .team {
+  color: var(--color-muted);
+}
+
+.moreTitle {
+  margin-bottom: 24px;
+  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+}
+
+.more {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 48px;
+  margin-bottom: 48px;
+}
+
+.more li {
+  padding: 22px 0 30px;
+  border-top: 2px solid var(--ink);
+}
+
+.more h3 {
+  margin-bottom: 8px;
+  font-size: 1.5rem;
+}
+
 .next {
   display: flex;
   flex-wrap: wrap;
@@ -80,6 +107,10 @@
 }
 
 @media (max-width: 860px) {
+  .more {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .photo {
     width: 100%;
     aspect-ratio: 1.45;

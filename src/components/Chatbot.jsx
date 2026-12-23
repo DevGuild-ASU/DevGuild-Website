@@ -25,8 +25,8 @@ const KNOWLEDGE_BASE = [
     text: 'From August to October, new members are expected to complete at least five tech-related certificates or badges, one learning project, and a properly configured GitHub account.'
   },
   {
-    keys: ['project', 'aquanons', 'tabang', 'handa'],
-    text: 'DevGuild highlights community-driven projects such as AqOne (safety at sea), TABANG (flood reports), and HANDA 360 (disaster preparedness). Visit Projects for the stories and Album for photos.'
+    keys: ['project', 'team', 'aqone', 'aquanons', 'poultri', 'anihub', 'tabang', 'handa', 'cyberguild', 'gasup', 'seamly', 'starcrop'],
+    text: 'DevGuild highlights community-driven projects such as AqOne (safety at sea), Poultri (poultry farms), AniHub (harvest reports), Tabang (flood reports) and Handa360 (disaster preparedness). CyberGuild is our cybersecurity team. Visit Projects for the stories and Album for photos.'
   },
   {
     keys: ['vision', 'mission', 'foundation', 'purpose'],
@@ -45,7 +45,7 @@ function getFallbackAnswer(question) {
   );
   return match
     ? match.text
-    : "I can only answer questions about the Guild. You can ask me about joining, learning tracks, membership requirements, guild projects (AqOne, TABANG, HANDA 360), our mission, or contact details.";
+    : "I can only answer questions about the Guild. You can ask me about joining, learning tracks, membership requirements, guild projects (AqOne, Poultri, AniHub, Tabang and more), our mission, or contact details.";
 }
 
 let messageCounter = 0;

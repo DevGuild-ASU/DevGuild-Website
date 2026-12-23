@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import HalftonePhoto from '../components/HalftonePhoto.jsx';
 import Hero from '../components/Hero.jsx';
 import IdCardMaker from '../components/IdCardMaker.jsx';
-import { FACEBOOK_URL, photo, PROJECTS, RESULTS } from '../data/guild.js';
+import { FACEBOOK_URL, MORE_PROJECTS, photo, PROJECTS, RESULTS } from '../data/guild.js';
 import styles from './Home.module.css';
 
 const QUESTIONS = [
@@ -22,17 +22,17 @@ export default function Home() {
       <section className={styles.record} aria-labelledby="record-title">
         <div className="container">
           <div className={styles.recordHead}>
-            <h2 id="record-title">What our members did in 2026</h2>
+            <h2 id="record-title">15 recognitions for 7 teams in 2026</h2>
             <p>
-              Founding members won some of these before the Guild existed. They started the Guild because of
-              them.
+              Most of these came before the Guild existed. The founding members and their teams won them, and
+              then started the Guild.
             </p>
           </div>
           <ul className={styles.results}>
-            {RESULTS.map(({ result, team, event, date, top }) => (
-              <li key={team + event} className={top ? styles.top : ''}>
+            {RESULTS.map(({ result, project, event, date, top }) => (
+              <li key={project + event} className={top ? styles.top : ''}>
                 <strong>{result}</strong>
-                <span className={styles.team}>{team}</span>
+                <span className={styles.team}>{project}</span>
                 <span className={styles.event}>{event}</span>
                 <span className={styles.date}>{date}</span>
               </li>
@@ -43,7 +43,7 @@ export default function Home() {
 
       <section className={`container ${styles.projects}`} id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Software that our teams build</h2>
-        {PROJECTS.map((project) => (
+        {PROJECTS.filter((project) => project.home).map((project) => (
           <article key={project.id} className={styles.project}>
             <div className={styles.frame}>
               <HalftonePhoto className={styles.photo} src={photo(project.image)} alt={project.alt} />
@@ -61,7 +61,16 @@ export default function Home() {
             </div>
           </article>
         ))}
-        <Link className="textLink" to="/album">See more photos of the teams</Link>
+        <h3 className={styles.moreTitle}>More projects and teams</h3>
+        <ul className={styles.more}>
+          {[...MORE_PROJECTS, ...PROJECTS.filter((project) => !project.home)].map((project) => (
+            <li key={project.name}>
+              <h4>{project.name}</h4>
+              <p>{project.text}</p>
+            </li>
+          ))}
+        </ul>
+        <Link className="button" to="/explore">See all projects</Link>
       </section>
 
       <IdCardMaker />
