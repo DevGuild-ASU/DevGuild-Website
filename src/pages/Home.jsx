@@ -55,7 +55,7 @@ export default function Home() {
               <p className={styles.by}>Built by {project.team}</p>
               {project.link && (
                 <a className="textLink" href={project.link} target="_blank" rel="noopener noreferrer">
-                  Visit the {project.name} website
+                  {project.linkText}
                 </a>
               )}
             </div>

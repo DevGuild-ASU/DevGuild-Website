@@ -21,11 +21,11 @@ export default function Explore() {
             <h2>{story.name}</h2>
             <p>{story.text}</p>
             {story.how && <p>{story.how}</p>}
-            <p>{story.more}</p>
+            {story.more && <p>{story.more}</p>}
             {story.team !== story.name && <p className={styles.team}>Built by {story.team}</p>}
             {story.link && (
               <a className="textLink" href={story.link} target="_blank" rel="noopener noreferrer">
-                Visit the {story.name} website
+                {story.linkText}
               </a>
             )}
           </div>

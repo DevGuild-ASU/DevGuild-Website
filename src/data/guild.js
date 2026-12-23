@@ -26,7 +26,8 @@ export const RESULTS = [
 ];
 
 /**
- * Projects with a photo. `how` and `more` are only on the Projects page.
+ * Projects with a photo or a drawing. `how` and `more` are only on the
+ * Projects page. The drawings (art-*.svg) are our own.
  */
 export const PROJECTS = [
   {
@@ -41,6 +42,7 @@ export const PROJECTS = [
     alt: 'One student holds a microphone while the team faces the audience at AI Fest 2026.',
     logo: 'aquanons.png',
     link: AQONE_URL,
+    linkText: 'Visit the AqOne website',
     home: true,
   },
   {
@@ -54,6 +56,17 @@ export const PROJECTS = [
     image: 'home-poultri.webp',
     alt: 'Four students show Poultri on a phone and on a laptop.',
     home: true,
+  },
+  {
+    id: 'anihub',
+    name: 'AniHub',
+    team: 'The Malinaonon Musketeers',
+    text: 'AniHub helps farmers report their harvest to a cooperative, so the cooperative can plan each pickup earlier.',
+    how: 'Farmers with a smartphone use the app, which also saves reports offline. Farmers with a basic phone send a text message and get a text back to confirm it. All reports go to one dashboard.',
+    more: 'It finished in the top 10 of 90 entries at Philippine Startup Challenge XI, Region VI. The prototype is ready, and the next step is a test with a cooperative.',
+    outcome: 'Top 10 of 90 at Philippine Startup Challenge XI, Region VI',
+    image: 'art-anihub.svg',
+    alt: 'Drawing: a smartphone and a basic phone send harvest reports to one dashboard.',
   },
   {
     id: 'tabang',
@@ -78,6 +91,28 @@ export const PROJECTS = [
     logo: 'handa.webp',
   },
   {
+    id: 'starcrop',
+    name: 'StarCrop',
+    team: 'Young Sprouts',
+    text: 'StarCrop puts weather, constellations and farming guidance in one app for farmers.',
+    how: 'Point the phone at the sky to identify a constellation, such as Orion, which Filipino tradition calls Balatik. The app then links the sky and the weather to the work on the farm. It is made to work offline.',
+    more: 'The team competed at the DOST RSTW Student Startup Competition in Kalibo.',
+    outcome: 'Competed at the DOST RSTW Student Startup Competition',
+    image: 'art-starcrop.svg',
+    alt: 'Drawing: the constellation Orion above the rows of a farm at night.',
+  },
+  {
+    id: 'seamly',
+    name: 'Seamly',
+    team: 'ByteSeam',
+    text: 'Seamly uses one selfie to suggest your clothing size, your best colors and the cuts that suit you.',
+    how: 'It is an Android app with a camera scan. The team also plans a tool for stores, so that you can use the same profile when you shop there.',
+    more: 'Seamly is a prototype. The team competed at the DOST RSTW Student Startup Competition in Kalibo.',
+    outcome: 'Competed at the DOST RSTW Student Startup Competition',
+    image: 'art-seamly.svg',
+    alt: 'Drawing: a shirt with measuring lines, next to a tape measure and five colors.',
+  },
+  {
     id: 'cyberguild',
     name: 'CyberGuild',
     team: 'CyberGuild',
@@ -87,14 +122,22 @@ export const PROJECTS = [
     image: 'cyberguild.webp',
     alt: 'The CyberGuild team and its coaches hold their certificates at HackForGov 5.',
   },
+  {
+    id: 'tetrue-lite',
+    name: 'Tetrue Lite',
+    team: 'Terrance Clark',
+    text: 'Tetrue Lite is an open-source block game, inspired by Tetris, that runs in a terminal.',
+    how: 'It is written in Java. It has hold, ghost blocks, sound and 180-degree turns, and it runs on Windows, Linux and Android.',
+    outcome: 'Open source on GitHub',
+    image: 'art-tetrue.svg',
+    alt: 'Drawing: a terminal window with falling blocks.',
+    link: 'https://github.com/BFUR64/tetrue-lite',
+    linkText: 'See the code of Tetrue Lite',
+  },
 ];
 
-/** Projects without a photo yet. `how`, `team` and `outcome` are optional. */
+/** Projects without a picture yet. */
 export const MORE_PROJECTS = [
-  { name: 'AniHub', team: 'The Malinaonon Musketeers', text: 'AniHub helps farmers report their harvest to a cooperative, so the cooperative can plan each pickup earlier.', how: 'Farmers with a smartphone use the app, which also saves reports offline. Farmers with a basic phone send an SMS. All reports go to one dashboard.', outcome: 'Top 10 of 90 at Philippine Startup Challenge XI, Region VI' },
-  { name: 'Seamly', team: 'ByteSeam', text: 'Seamly uses one selfie to suggest your clothing size, your best colors and the cuts that suit you.', outcome: 'Competed at the DOST RSTW Student Startup Competition' },
-  { name: 'StarCrop', team: 'Young Sprouts', text: 'StarCrop puts weather, constellations and farming guidance in one app for farmers.', outcome: 'Competed at the DOST RSTW Student Startup Competition' },
   { name: 'GasUp365', text: 'Drivers scan the price board of a fuel station and share it on a live map. Other drivers use the map to compare prices in Kalibo.', outcome: 'Consolation prize at Ready, Spark, Charge' },
   { name: 'Can Clash', text: 'Can Clash is an arena game inspired by tumbang preso. Play it with friends or against bots.' },
-  { name: 'Tetrue Lite', text: 'Tetrue Lite is an open-source block game, inspired by Tetris, that runs in a terminal.' },
 ];
