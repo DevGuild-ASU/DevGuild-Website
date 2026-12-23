@@ -38,6 +38,17 @@ export default function Home() {
               </li>
             ))}
           </ul>
+          <figure className={styles.visit}>
+            <HalftonePhoto
+              className={styles.visitPhoto}
+              src={photo('home-technest.webp')}
+              alt="Guild teams, faculty and DOST guests stand together in front of the TechNest sign."
+            />
+            <figcaption>
+              In October, our teams pitched to DOST Secretary Renato U. Solidum Jr. at TechNest Aklan.
+              <span> Photo: DOST-STII.</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -52,7 +63,10 @@ export default function Home() {
             <div className={styles.about}>
               <h3>{project.name}</h3>
               <p>{project.text}</p>
-              <p className={styles.by}>Built by {project.team}</p>
+              <p className={styles.by}>
+                {project.team !== project.name && <>Built by {project.team}. </>}
+                {project.credit && <>Photo: {project.credit}.</>}
+              </p>
               {project.link && (
                 <a className="textLink" href={project.link} target="_blank" rel="noopener noreferrer">
                   {project.linkText}

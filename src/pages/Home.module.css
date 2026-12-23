@@ -72,6 +72,26 @@
   text-align: right;
 }
 
+/* The largest photo of the page closes the results */
+.visit {
+  margin-top: clamp(40px, 6vw, 72px);
+}
+
+.visitPhoto {
+  aspect-ratio: 1.86;
+  clip-path: polygon(0 60px, 60px 0, 100% 0, 100% calc(100% - 60px), calc(100% - 60px) 100%, 0 100%);
+}
+
+.visit figcaption {
+  max-width: 40rem;
+  margin-top: 18px;
+  font-size: 1.14rem;
+}
+
+.visit figcaption span {
+  color: #cdd3c6;
+}
+
 /* ── PROJECTS ─────────────────────────────────────────────────── */
 .projects {
   padding-top: clamp(64px, 8vw, 112px);
@@ -323,6 +343,11 @@
 
   .more {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .visitPhoto {
+    aspect-ratio: 1.45;
+    clip-path: polygon(0 28px, 28px 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%);
   }
 
   .frame {

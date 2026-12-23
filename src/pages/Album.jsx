@@ -10,7 +10,7 @@ export default function Album() {
     { src: `${import.meta.env.BASE_URL}photos/featured-cover-2.jpg`, alt: 'Finalist poster of team Tabang', label: 'Tabang, KomsaiHack finalist' },
     { src: `${import.meta.env.BASE_URL}photos/featured-cover-3.jpg`, alt: 'Finalist poster of The Vibe Coders 67', label: 'The Vibe Coders 67, KomsaiHack finalist' },
     { src: `${import.meta.env.BASE_URL}photos/poultri-award.webp`, alt: 'The Poultri team holds its second place check on stage', label: 'Poultri, 2nd place at DOST RSTW' },
-    { src: `${import.meta.env.BASE_URL}photos/cyberguild.webp`, alt: 'The CyberGuild team and its coaches hold their certificates', label: 'CyberGuild, Top 5 at HackForGov 5' }
+    { src: `${import.meta.env.BASE_URL}photos/home-cyberguild.webp`, alt: 'The CyberGuild team and its coaches hold their certificates', label: 'CyberGuild, Top 5 at HackForGov 5' }
   ];
 
   const aquanonsSlides = [

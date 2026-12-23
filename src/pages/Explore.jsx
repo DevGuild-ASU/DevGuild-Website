@@ -22,7 +22,12 @@ export default function Explore() {
             <p>{story.text}</p>
             {story.how && <p>{story.how}</p>}
             {story.more && <p>{story.more}</p>}
-            {story.team !== story.name && <p className={styles.team}>Built by {story.team}</p>}
+            {(story.team !== story.name || story.credit) && (
+              <p className={styles.team}>
+                {story.team !== story.name && <>Built by {story.team}. </>}
+                {story.credit && <>Photo: {story.credit}.</>}
+              </p>
+            )}
             {story.link && (
               <a className="textLink" href={story.link} target="_blank" rel="noopener noreferrer">
                 {story.linkText}
