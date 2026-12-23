@@ -24,3 +24,8 @@ dist-ssr
 *.sw?
 
 .prerender
+
+# Local only: the source videos (one is 394 MB, GitHub allows 100 MB) and private documents.
+# The small web versions of the videos are in public/video.
+public/vids/
+docs/
