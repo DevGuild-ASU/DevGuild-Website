@@ -31,10 +31,9 @@ npm run preview
 
 ```
 DevGuild-Website/
-├── render.yaml                    # Settings for Render (static site)
 ├── index.html                     # HTML template; the build fills in the head and body
 ├── vite.config.js                 # BASE_PATH sets the folder of the site (default: /)
-├── scripts/prerender.js           # Writes ready-made HTML, sitemap.xml and robots.txt
+├── scripts/prerender.js           # Writes ready-made HTML and sitemap.xml
 ├── public/                        # Photos, icons and share.jpg (link preview picture)
 └── src/
     ├── main.jsx                   # Entry point in the browser
@@ -61,28 +60,16 @@ DevGuild-Website/
 
 ## 🚢 Deployment
 
-### Render
+A push to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`.
+The workflow sets `SITE_URL` (the full address) and `BASE_PATH` (the folder).
+If the address of the site changes, change both.
 
-Create a **Static Site** on Render with these settings:
+### Search engines
 
-| Setting | Value |
-|---|---|
-| Name | `asu-devguild` (gives `asu-devguild.onrender.com`) |
-| Build command | `npm ci && npm run build` |
-| Publish directory | `dist` |
-
-Do not add a rewrite rule from `/*` to `/index.html`.
-Each page has its own HTML file, and an unknown address must give a 404.
-
-Render gives the address of the site to the build.
-For a custom domain, set the environment variable `SITE_URL`.
-For Google Search Console, set `GOOGLE_SITE_VERIFICATION` to the code from the HTML tag.
-
-### GitHub Pages
-
-A push to `main` still deploys to GitHub Pages through `.github/workflows/deploy.yml`.
-After the move to Render, set the repository variable `MOVED_TO` to the new address and run the workflow again.
-The old site then only forwards visitors and search engines to the new one.
+The build writes the title, description, share tags and full text of each page into its HTML, and it writes `sitemap.xml`.
+In Google Search Console, submit `https://devguild-asu.github.io/DevGuild-Website/sitemap.xml`.
+Do not delete the `google*.html` file in `public/`, because it proves the ownership of the site.
+End each page address with a slash, for example `/explore/`, because GitHub Pages redirects an address without it.
 
 ### Add a page
 

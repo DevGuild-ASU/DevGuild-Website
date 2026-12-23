@@ -7,10 +7,10 @@ import styles from './Header.module.css';
 
 const LINKS = [
   { to: '/', label: 'Home' },
-  { to: '/explore', label: 'Projects' },
-  { to: '/album', label: 'Album' },
-  { to: '/about', label: 'About' },
-  { to: '/contact', label: 'Contact' },
+  { to: '/explore/', label: 'Projects' },
+  { to: '/album/', label: 'Album' },
+  { to: '/about/', label: 'About' },
+  { to: '/contact/', label: 'Contact' },
 ];
 
 /** @param {{ chatbotOpen: boolean, onToggleChatbot: () => void }} props */

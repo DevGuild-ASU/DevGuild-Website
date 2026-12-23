@@ -125,10 +125,10 @@ export default function About() {
         <h2>Ready to build with us?</h2>
         <p>Explore our projects, join upcoming build sessions, or connect with our community organizers.</p>
         <div className={styles.ctaActions}>
-          <Link to="/explore" className="button">
+          <Link to="/explore/" className="button">
             See our projects
           </Link>
-          <Link to="/contact" className="button">
+          <Link to="/contact/" className="button">
             Contact us
           </Link>
         </div>

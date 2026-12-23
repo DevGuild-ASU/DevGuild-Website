@@ -62,7 +62,7 @@ export default function Explore() {
       <div className={styles.next}>
         <h2>Do you have an idea?</h2>
         <Link className="button" to="/#join">Join the Guild</Link>
-        <Link className="textLink" to="/album">See the photo album</Link>
+        <Link className="textLink" to="/album/">See the photo album</Link>
       </div>
     </div>
   );
