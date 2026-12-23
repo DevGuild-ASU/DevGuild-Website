@@ -32,6 +32,18 @@
   clip-path: polygon(60px 0, 100% 0, 100% 100%, 0 100%, 0 60px);
 }
 
+/* A thin edge, so that a clip with a white background does not fade into the page */
+.photo video {
+  inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  clip-path: polygon(0 0, calc(100% - 60px) 0, 100% 60px, 100% 100%, 0 100%);
+}
+
+.story:nth-of-type(even) .photo video {
+  clip-path: polygon(60px 0, 100% 0, 100% 100%, 0 100%, 0 60px);
+}
+
 /* The nameplate from the ID, over the edge of the photo */
 .text {
   position: relative;
@@ -67,40 +79,25 @@
   margin-bottom: 14px;
 }
 
-/* The full video of a project, inside the nameplate */
-.video {
+/* The full videos of a project, inside the nameplate */
+.film {
+  margin: 18px 0;
+}
+
+.film video {
   display: block;
   width: 100%;
-  margin: 18px 0 8px;
   aspect-ratio: 16 / 9;
   background: var(--ink);
 }
 
+.film figcaption {
+  margin-top: 8px;
+}
+
 .text .team,
-.more .team {
+.film figcaption {
   color: var(--color-muted);
-}
-
-.moreTitle {
-  margin-bottom: 24px;
-  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
-}
-
-.more {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 48px;
-  margin-bottom: 48px;
-}
-
-.more li {
-  padding: 22px 0 30px;
-  border-top: 2px solid var(--ink);
-}
-
-.more h3 {
-  margin-bottom: 8px;
-  font-size: 1.5rem;
 }
 
 .next {
@@ -118,10 +115,6 @@
 }
 
 @media (max-width: 860px) {
-  .more {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .photo {
     --toggle-bottom: 62px;
     width: 100%;

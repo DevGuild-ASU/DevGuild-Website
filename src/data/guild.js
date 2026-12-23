@@ -29,9 +29,9 @@ export const RESULTS = [
 ];
 
 /**
- * Projects with a photo or a drawing. `how` and `more` are only on the
- * Projects page. `clip` is a silent loop in public/video that replaces the photo,
- * and `video` is the full version. The drawings (art-*.svg) are our own.
+ * `how`, `more` and `videos` are only on the Projects page. `clip` is a silent
+ * loop in public/video that replaces the photo. A video with `sound` also has a
+ * caption file (.vtt). The drawings (art-*.svg) are our own.
  */
 export const PROJECTS = [
   {
@@ -62,6 +62,7 @@ export const PROJECTS = [
     alt: 'Four students show Poultri on a phone and on a laptop.',
     credit: 'DOST-STII',
     home: true,
+    videos: [{ file: 'poultri', title: 'How Poultri works', length: '2 and a half minutes', sound: true }],
   },
   {
     id: 'anihub',
@@ -88,6 +89,10 @@ export const PROJECTS = [
     alt: 'The team shows StarCrop and Seamly on two phones at TechNest Aklan.',
     credit: 'DOST-STII',
     home: true,
+    videos: [
+      { file: 'starcrop', title: 'StarCrop demo', length: '2 minutes' },
+      { file: 'seamly', title: 'Seamly demo', length: '45 seconds' },
+    ],
   },
   {
     id: 'cyberguild',
@@ -111,6 +116,21 @@ export const PROJECTS = [
     image: 'home-tabang.webp',
     alt: 'Finalist poster of KomsaiHack 2026 with the five members of Tabang.',
     home: true,
+    videos: [{ file: 'tabang', title: 'Tabang demo', length: '1 minute' }],
+  },
+  {
+    id: 'gasup365',
+    name: 'GasUp365',
+    team: 'Guild members',
+    text: 'Drivers scan the price board of a fuel station and share it on a live map. Other drivers use the map to compare prices in Kalibo.',
+    how: 'The phone reads the prices from the photo, and the driver checks them before they go on the map. Smart Route then shows the stop that saves the most after the drive.',
+    more: 'It received the consolation prize at Ready, Spark, Charge.',
+    outcome: 'Consolation prize at Ready, Spark, Charge',
+    image: '',
+    alt: 'GasUp365 demo: a phone reads a fuel price board and shares the prices.',
+    clip: 'gasup-loop',
+    videos: [{ file: 'gasup', title: 'GasUp365 demo', length: '1 and a half minutes', sound: true }],
+    home: true,
   },
   {
     id: 'can-clash',
@@ -123,7 +143,7 @@ export const PROJECTS = [
     image: '',
     alt: 'Can Clash gameplay: players throw slippers at a can and run back.',
     clip: 'can-clash-loop',
-    video: 'can-clash',
+    videos: [{ file: 'can-clash', title: 'Can Clash gameplay', length: '3 minutes' }],
     home: true,
   },
   {
@@ -149,9 +169,4 @@ export const PROJECTS = [
     link: 'https://github.com/BFUR64/tetrue-lite',
     linkText: 'See the code of Tetrue Lite',
   },
-];
-
-/** Projects without a picture yet. */
-export const MORE_PROJECTS = [
-  { name: 'GasUp365', text: 'Drivers scan the price board of a fuel station and share it on a live map. Other drivers use the map to compare prices in Kalibo.', outcome: 'Consolation prize at Ready, Spark, Charge' },
 ];

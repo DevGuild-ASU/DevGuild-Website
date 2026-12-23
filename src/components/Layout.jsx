@@ -12,6 +12,7 @@ export default function Layout() {
   const { pathname, hash } = useLocation();
   const main = useRef(/** @type {HTMLElement | null} */ (null));
   const firstPage = useRef(pathname);
+  const shownPage = useRef('');
   const closeChatbot = useCallback(() => setChatbotOpen(false), []);
 
   useEffect(() => {
@@ -23,8 +24,10 @@ export default function Layout() {
 
   useEffect(() => {
     const target = hash ? document.getElementById(hash.slice(1)) : null;
-    if (target) target.scrollIntoView();
+    // A new page starts at its place. A smooth scroll is only for the same page.
+    if (target) target.scrollIntoView({ behavior: shownPage.current === pathname ? 'auto' : 'instant' });
     else window.scrollTo({ top: 0, behavior: 'instant' });
+    shownPage.current = pathname;
   }, [pathname, hash]);
 
   return (

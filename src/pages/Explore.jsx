@@ -3,7 +3,7 @@
 import { Link } from 'react-router-dom';
 import HalftonePhoto from '../components/HalftonePhoto.jsx';
 import LoopVideo from '../components/LoopVideo.jsx';
-import { MORE_PROJECTS, photo, PROJECTS, video } from '../data/guild.js';
+import { photo, PROJECTS, video } from '../data/guild.js';
 import styles from './Explore.module.css';
 
 export default function Explore() {
@@ -33,20 +33,23 @@ export default function Explore() {
                 {story.credit && <>Photo: {story.credit}.</>}
               </p>
             )}
-            {story.video && (
-              <>
+            {story.videos?.map((film) => (
+              <figure key={film.file} className={styles.film}>
                 <video
-                  className={styles.video}
-                  src={video(`${story.video}.mp4`)}
-                  poster={video(`${story.video}.webp`)}
-                  aria-label={`${story.name}: full video, without sound`}
+                  src={video(`${film.file}.mp4`)}
+                  poster={video(`${film.file}.webp`)}
+                  aria-label={film.title}
                   preload="none"
                   controls
                   playsInline
-                />
-                <p className={styles.team}>Full video, 3 minutes, without sound.</p>
-              </>
-            )}
+                >
+                  {film.sound && <track kind="captions" src={video(`${film.file}.vtt`)} srcLang="en" label="English" />}
+                </video>
+                <figcaption>
+                  {film.title}, {film.length}, {film.sound ? 'with sound and captions' : 'without sound'}.
+                </figcaption>
+              </figure>
+            ))}
             {story.link && (
               <a className="textLink" href={story.link} target="_blank" rel="noopener noreferrer">
                 {story.linkText}
@@ -55,19 +58,6 @@ export default function Explore() {
           </div>
         </article>
       ))}
-
-      <h2 className={styles.moreTitle}>More projects</h2>
-      <ul className={styles.more}>
-        {MORE_PROJECTS.map((project) => (
-          <li key={project.name}>
-            <h3>{project.name}</h3>
-            <p>{project.text}</p>
-            {project.how && <p>{project.how}</p>}
-            {project.outcome && <p>{project.outcome}</p>}
-            {project.team && <p className={styles.team}>Built by {project.team}</p>}
-          </li>
-        ))}
-      </ul>
 
       <div className={styles.next}>
         <h2>Do you have an idea?</h2>

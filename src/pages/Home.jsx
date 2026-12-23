@@ -5,7 +5,7 @@ import HalftonePhoto from '../components/HalftonePhoto.jsx';
 import Hero from '../components/Hero.jsx';
 import IdCardMaker from '../components/IdCardMaker.jsx';
 import LoopVideo from '../components/LoopVideo.jsx';
-import { FACEBOOK_URL, MORE_PROJECTS, photo, PROJECTS, RESULTS } from '../data/guild.js';
+import { FACEBOOK_URL, photo, PROJECTS, RESULTS } from '../data/guild.js';
 import styles from './Home.module.css';
 
 const QUESTIONS = [
@@ -72,6 +72,11 @@ export default function Home() {
                 {project.team !== project.name && <>Built by {project.team}. </>}
                 {project.credit && <>Photo: {project.credit}.</>}
               </p>
+              {project.videos && (
+                <Link className="textLink" to={`/explore#${project.id}`}>
+                  Watch the {project.name} {project.videos.length > 1 ? 'videos' : 'video'}
+                </Link>
+              )}
               {project.link && (
                 <a className="textLink" href={project.link} target="_blank" rel="noopener noreferrer">
                   {project.linkText}
@@ -82,7 +87,7 @@ export default function Home() {
         ))}
         <h3 className={styles.moreTitle}>More projects and teams</h3>
         <ul className={styles.more}>
-          {[...MORE_PROJECTS, ...PROJECTS.filter((project) => !project.home)].map((project) => (
+          {PROJECTS.filter((project) => !project.home).map((project) => (
             <li key={project.name}>
               <h4>{project.name}</h4>
               <p>{project.text}</p>
