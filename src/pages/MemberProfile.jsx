@@ -39,7 +39,7 @@ export default function MemberProfile() {
               <ul>
                 {member.projects.map((project) => (
                   <li key={project.id}>
-                    <Link to={`/explore#${project.id}`}>{project.name}</Link>
+                    <Link to={`/explore/#${project.id}`}>{project.name}</Link>
                     <p>{project.text}</p>
                   </li>
                 ))}

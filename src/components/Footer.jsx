@@ -17,12 +17,12 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Footer">
-          <Link to="/explore">Projects</Link>
-          <Link to="/album">Album</Link>
-          <Link to="/members">Members</Link>
-          <Link to="/about">About</Link>
-          <Link to="/contact">Contact</Link>
-          <Link to="/privacy">Privacy</Link>
+          <Link to="/explore/">Projects</Link>
+          <Link to="/album/">Album</Link>
+          <Link to="/members/">Members</Link>
+          <Link to="/about/">About</Link>
+          <Link to="/contact/">Contact</Link>
+          <Link to="/privacy/">Privacy</Link>
           <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">Facebook</a>
         </nav>
       </div>

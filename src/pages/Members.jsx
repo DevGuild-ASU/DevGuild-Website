@@ -78,7 +78,7 @@ export default function Members() {
 
       <p className={styles.note}>
         A member can ask us to change or remove a profile at any time.{' '}
-        <Link className="textLink" to="/contact">Contact us</Link>
+        <Link className="textLink" to="/contact/">Contact us</Link>
       </p>
     </div>
   );

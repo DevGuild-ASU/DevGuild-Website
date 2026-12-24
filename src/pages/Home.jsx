@@ -76,7 +76,7 @@ export default function Home() {
                 {project.credit && <>Photo: {project.credit}.</>}
               </p>
               {project.videos && (
-                <Link className="textLink" to={`/explore#${project.id}`}>
+                <Link className="textLink" to={`/explore/#${project.id}`}>
                   Watch the {project.name} {project.videos.length > 1 ? 'videos' : 'video'}
                 </Link>
               )}
@@ -97,7 +97,7 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        <Link className="button" to="/explore">See all projects</Link>
+        <Link className="button" to="/explore/">See all projects</Link>
       </section>
 
       <section className={`container ${styles.booth}`} aria-labelledby="booth-title">
@@ -112,7 +112,7 @@ export default function Home() {
             For four days at Paindis-indis 2026, we opened our room to all students. They tried our projects
             and played in our tournaments.
           </p>
-          <Link className="textLink" to="/album#booth">Watch the full booth video</Link>
+          <Link className="textLink" to="/album/#booth">Watch the full booth video</Link>
         </div>
       </section>
 
@@ -159,7 +159,7 @@ export default function Home() {
             <li>Provide a room for a workshop.</li>
             <li>Teach students how to test their software.</li>
           </ul>
-          <Link className="button" to="/contact?about=partnerships">Talk to us about sponsorship</Link>
+          <Link className="button" to="/contact/?about=partnerships">Talk to us about sponsorship</Link>
         </div>
       </section>
     </>

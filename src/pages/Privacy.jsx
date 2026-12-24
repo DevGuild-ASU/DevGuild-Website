@@ -325,7 +325,7 @@ export default function Privacy() {
           <div className={styles.policyCallout}>
             <p>
               You may request immediate deletion of your personal data at any time through our{' '}
-              <Link to="/contact?about=privacy">Contact page</Link>. We process all deletion requests within 14 business days.
+              <Link to="/contact/?about=privacy">Contact page</Link>. We process all deletion requests within 14 business days.
             </p>
           </div>
         </section>
@@ -369,7 +369,7 @@ export default function Privacy() {
           <p>
             The ASU Developers’ Guild is designed for students and developers who are at least 13 years old. We do not knowingly collect
             data from individuals under 13. If you believe an under-13 user has provided personal info, contact us through our{' '}
-            <Link to="/contact?about=privacy">Contact page</Link> for immediate removal.
+            <Link to="/contact/?about=privacy">Contact page</Link> for immediate removal.
           </p>
         </section>
 
@@ -409,7 +409,7 @@ export default function Privacy() {
           <p>We welcome any questions, feedback, or privacy rights requests:</p>
           <ul>
             <li>
-              <strong>Contact page:</strong> <Link to="/contact?about=privacy">Send a privacy request</Link>
+              <strong>Contact page:</strong> <Link to="/contact/?about=privacy">Send a privacy request</Link>
             </li>
           </ul>
           <h3>Response commitment</h3>
@@ -426,7 +426,7 @@ export default function Privacy() {
           <span className={styles.navLabel}>← Back</span>
           <span className={styles.navTitle}>Home</span>
         </Link>
-        <Link to="/contact" className={styles.navButton}>
+        <Link to="/contact/" className={styles.navButton}>
           <span className={styles.navLabel}>Next →</span>
           <span className={styles.navTitle}>Contact Us</span>
         </Link>

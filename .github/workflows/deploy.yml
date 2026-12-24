@@ -38,9 +38,6 @@ jobs:
         env:
           BASE_PATH: /DevGuild-Website/
           SITE_URL: https://devguild-asu.github.io/DevGuild-Website
-          # After the move to Render, set the repository variable MOVED_TO to the
-          # new address. This site then only forwards visitors and search engines.
-          MOVED_TO: ${{ vars.MOVED_TO }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
