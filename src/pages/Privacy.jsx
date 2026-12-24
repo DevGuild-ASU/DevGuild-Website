@@ -32,7 +32,7 @@ export default function Privacy() {
         <div className={styles.privacyMeta}>
           <span>Effective: August 18, 2026</span>
           <span className={styles.dot} />
-          <span>Last updated: August 18, 2026</span>
+          <span>Last updated: December 24, 2026</span>
         </div>
 
         {/* ── TABLE OF CONTENTS ─────────────────────────────── */}
@@ -120,7 +120,7 @@ export default function Privacy() {
           <p>We want to be transparent about what we deliberately avoid collecting:</p>
           <ul>
             <li>
-              Full legal names or government-issued identification (unless required for a specific partnered event, in which
+              Government-issued identification (unless required for a specific partnered event, in which
               case we ask separately and with clear consent).
             </li>
             <li>Financial information - we do not process payments, and we do not store credit card numbers or banking details.</li>
@@ -255,6 +255,14 @@ export default function Privacy() {
               <strong>Protection of rights:</strong> in emergency situations where disclosure is necessary to prevent imminent harm.
             </li>
           </ul>
+
+          <h3>Our public members directory</h3>
+          <p>
+            The <Link to="/members/">Members page</Link> is public. It shows the name, role and Guild projects of each member,
+            and a photo or a personal website if the member has one there. It does not show email addresses, phone numbers or
+            student numbers. A member can ask for a change or removal at any time through our{' '}
+            <Link to="/contact/?about=privacy">Contact page</Link>.
+          </p>
 
           <div className={styles.policyCallout}>
             <p>

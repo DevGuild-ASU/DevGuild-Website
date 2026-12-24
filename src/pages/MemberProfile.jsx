@@ -33,6 +33,16 @@ export default function MemberProfile() {
             <p>This person is a member of the {GUILD_NAME} at Aklan State University in Kalibo.</p>
           </section>
 
+          {member.website && (
+            <section>
+              <h2>Personal website</h2>
+              <p>See more of this person’s work on their own site.</p>
+              <a className={styles.site} href={member.website} target="_blank" rel="noopener noreferrer">
+                {new URL(member.website).hostname}
+              </a>
+            </section>
+          )}
+
           {member.projects.length > 0 && (
             <section>
               <h2>Projects</h2>
@@ -44,15 +54,6 @@ export default function MemberProfile() {
                   </li>
                 ))}
               </ul>
-            </section>
-          )}
-
-          {member.website && (
-            <section>
-              <h2>Website</h2>
-              <a className={styles.site} href={member.website} target="_blank" rel="noopener noreferrer">
-                {new URL(member.website).hostname}
-              </a>
             </section>
           )}
 
