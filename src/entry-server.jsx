@@ -7,6 +7,7 @@ import { StaticRouter } from 'react-router-dom';
 import App from './App.jsx';
 
 export { FACEBOOK_URL, GUILD_NAME } from './data/guild.js';
+export { MEMBERS } from './data/members.js';
 export { NOT_FOUND, PAGES } from './data/pages.js';
 
 /** @param {string} path */

@@ -7,7 +7,7 @@
 // The environment variable SITE_URL is the full address of the site.
 
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { FACEBOOK_URL, GUILD_NAME, NOT_FOUND, PAGES, render } from '../.prerender/entry-server.js';
+import { FACEBOOK_URL, GUILD_NAME, MEMBERS, NOT_FOUND, PAGES, render } from '../.prerender/entry-server.js';
 
 const DIST = new URL('../dist/', import.meta.url);
 const siteUrl = (process.env.SITE_URL ?? 'http://localhost:4173').replace(/\/+$/, '');
@@ -94,6 +94,27 @@ for (const { page, file } of files) {
     .replace('<!--head-->', () => headFor(page, fonts))
     .replace('<!--body-->', () => body);
   await write(file, html);
+}
+
+// The short address in the QR of a member ID. It goes to the profile, also without JavaScript.
+for (const { code, id } of MEMBERS) {
+  const path = `members/${id}/`;
+  await write(
+    `m/${code}/index.html`,
+    `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>${escape(GUILD_NAME)}</title>
+    <link rel="canonical" href="${siteUrl}/${path}" />
+    <meta http-equiv="refresh" content="0; url=${base}${path}" />
+  </head>
+  <body><a href="${base}${path}">Open the member profile</a></body>
+</html>
+`,
+  );
 }
 
 const urls = PAGES.filter((page) => !page.noindex).map((page) => `  <url><loc>${siteUrl}${page.path}</loc></url>`).join('\n');

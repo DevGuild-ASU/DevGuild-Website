@@ -264,6 +264,13 @@ export default function Privacy() {
             <Link to="/contact/?about=privacy">Contact page</Link>.
           </p>
 
+          <h3>Attendance at Guild events</h3>
+          <p>
+            The QR code on a member ID contains only a link to the public profile, with a member code. When an officer scans it at
+            an event, we record the event, the member’s name and code, the time, and the officer who scanned it. The record is on the
+            officer’s phone and in a private Google Sheet of the Guild. It is not on this website.
+          </p>
+
           <div className={styles.policyCallout}>
             <p>
               We never share your data with advertisers, data brokers, or anyone who would use it for marketing purposes.

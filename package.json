@@ -7,11 +7,13 @@
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir .prerender --logLevel warn && node scripts/prerender.js",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "qr": "node scripts/qr.js"
   },
   "dependencies": {
     "@fontsource-variable/saira": "^5.3.1",
     "@fontsource/barlow": "^5.3.1",
+    "qr-scanner": "^1.4.2",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-router-dom": "^7.18.2"
@@ -21,6 +23,7 @@
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.4",
     "oxlint": "^1.75.0",
+    "qrcode": "^1.5.4",
     "vite": "^8.2.0"
   }
 }

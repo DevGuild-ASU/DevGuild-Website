@@ -44,6 +44,12 @@ export const PAGES = [
     title: `Privacy policy | ${GUILD_NAME}`,
     description: `How the ${GUILD_NAME} handles personal information on this website.`,
   },
+  {
+    path: '/scan/',
+    title: `Attendance scanner | ${GUILD_NAME}`,
+    description: 'For the officers who record attendance at Guild events.',
+    noindex: true,
+  },
   ...MEMBERS.map(({ id, name, role }) => ({
     path: `/members/${id}/`,
     title: `${name} | ${GUILD_NAME}`,

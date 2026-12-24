@@ -3,6 +3,7 @@
 // member agreed to show to everybody. A person who is not in this file has no
 // page. Never add student numbers, ID numbers, email addresses or phone numbers.
 
+import { CODES } from './codes.js';
 import { EXECUTIVE_STAFF, PROJECTS, SENIOR_MEMBERS } from './guild.js';
 
 /**
@@ -134,6 +135,13 @@ const initials = (name) => {
   return words[0][0] + words[words.length - 1][0];
 };
 
+const codeOf = (/** @type {string} */ name) => {
+  const codes = Object.keys(CODES).filter((code) => CODES[code] === name);
+  // Stops the build, because each member ID needs one code.
+  if (codes.length !== 1) throw new Error(`${name} must have one code in codes.js, not ${codes.length}`);
+  return codes[0];
+};
+
 export const MEMBERS = [
   ...EXECUTIVE_STAFF.map((person) => ({ ...person, group: 'Executive staff' })),
   ...SENIOR_MEMBERS.map((name) => ({ name, role: 'Council member', group: 'Council' })),
@@ -142,6 +150,7 @@ export const MEMBERS = [
   ...member,
   ...DETAILS[member.name],
   id: slug(member.name),
+  code: codeOf(member.name),
   initials: initials(member.name),
   projects: PROJECTS.filter((project) => TEAMS[project.id]?.includes(member.name)),
 }));
@@ -152,5 +161,6 @@ for (const [id, names] of Object.entries(TEAMS)) {
   for (const name of names) if (!MEMBERS.some((member) => member.name === name)) throw new Error(`Unknown member: ${name}`);
 }
 for (const name of Object.keys(DETAILS)) if (!MEMBERS.some((member) => member.name === name)) throw new Error(`Unknown member: ${name}`);
+for (const [code, name] of Object.entries(CODES)) if (name && !MEMBERS.some((member) => member.name === name)) throw new Error(`Unknown member in codes.js: ${code} ${name}`);
 
 /** @typedef {typeof MEMBERS[number]} ListedMember */
