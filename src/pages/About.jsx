@@ -1,7 +1,7 @@
 // @ts-check
 
 import { Link } from 'react-router-dom';
-import { EXECUTIVE_STAFF, SENIOR_MEMBERS, video } from '../data/guild.js';
+import { EXECUTIVE_STAFF, SENIOR_MEMBERS, photo, video } from '../data/guild.js';
 import styles from './About.module.css';
 
 export default function About() {
@@ -25,6 +25,30 @@ export default function About() {
         />
         <figcaption>Meet the Guild in four minutes. The video has sound and captions.</figcaption>
       </figure>
+
+      {/* ── ASU RECOGNITION ──────────────────────────────────── */}
+      <section className={styles.recognition} aria-labelledby="recognition-title">
+        <div>
+          <h2 id="recognition-title">Officially recognized by Aklan State University</h2>
+          <p>
+            The Guild completed the accreditation process and is an official student organization of ASU Kalibo for
+            Academic Year 2026-2027. The Office of Student Affairs and Services issued this certificate on September
+            30, 2026.
+          </p>
+        </div>
+        <figure>
+          <a href={photo('asu-certificate.webp')} target="_blank" rel="noopener">
+            <img
+              src={photo('asu-certificate.webp')}
+              alt="Certificate of Recognition from the Aklan State University Office of Student Affairs and Services. Opens the full image in a new tab."
+              width="1200"
+              height="1697"
+              loading="lazy"
+            />
+          </a>
+          <figcaption>This is a scanned photo of the paper certificate, so it can look low in resolution.</figcaption>
+        </figure>
+      </section>
 
       {/* ── VISION & MISSION ─────────────────────────────────── */}
       <div className={styles.visionMissionGrid}>

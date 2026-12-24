@@ -37,6 +37,50 @@
   color: var(--color-muted);
 }
 
+.recognition {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  gap: clamp(32px, 6vw, 80px);
+  align-items: center;
+  margin-bottom: 64px;
+}
+
+.recognition h2 {
+  margin-bottom: 20px;
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.recognition p {
+  max-width: 34rem;
+  color: var(--color-muted);
+  font-size: 1.14rem;
+  line-height: 1.7;
+}
+
+.recognition figure {
+  max-width: 440px;
+  margin: 0;
+}
+
+.recognition a {
+  display: block;
+}
+
+.recognition img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-line);
+}
+
+.recognition figcaption {
+  margin-top: 12px;
+  color: var(--color-muted);
+}
+
 .visionMissionGrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -285,6 +329,7 @@
 }
 
 @media (max-width: 860px) {
+  .recognition,
   .visionMissionGrid,
   .goalsGrid {
     grid-template-columns: 1fr;
