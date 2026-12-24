@@ -13,7 +13,7 @@ export default function MemberCard({ member, large = false }) {
     <div className={`${styles.card} ${large ? styles.large : ''}`} data-group={member.group}>
       <div className={styles.portrait}>
         {member.photo ? (
-          <img src={photo(`members/${member.photo}`)} alt="" loading={large ? 'eager' : 'lazy'} />
+          <img src={photo(`members/${member.photo}`)} alt="" width="864" height="640" loading={large ? 'eager' : 'lazy'} />
         ) : (
           <span aria-hidden="true">{member.initials}</span>
         )}
@@ -21,7 +21,12 @@ export default function MemberCard({ member, large = false }) {
       <div className={styles.plate}>
         <Name>{member.name}</Name>
       </div>
-      <p className={styles.role}>{member.role}</p>
+      <div className={styles.band}>
+        <p>{member.role}</p>
+        {!large && member.projects.length > 0 && (
+          <p className={styles.projects}>{member.projects.map((project) => project.name).join(', ')}</p>
+        )}
+      </div>
     </div>
   );
 }

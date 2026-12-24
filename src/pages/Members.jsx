@@ -17,7 +17,7 @@ export default function Members() {
 
   const words = plain(search).split(/\s+/).filter(Boolean);
   const found = MEMBERS.filter((member) => {
-    const text = plain(`${member.name} ${member.role}`);
+    const text = plain([member.name, member.role, ...member.projects.map((project) => project.name)].join(' '));
     return (filter === FILTERS[0] || member.group === filter) && words.every((word) => text.includes(word));
   });
 
@@ -28,7 +28,7 @@ export default function Members() {
 
       <search className={styles.tools}>
         <div className={styles.search}>
-          <label htmlFor="member-search">Search by name or role</label>
+          <label htmlFor="member-search">Search by name, role or project</label>
           <input
             id="member-search"
             type="search"
@@ -77,7 +77,7 @@ export default function Members() {
       )}
 
       <p className={styles.note}>
-        This list does not show every member. A member can ask us to add, change or remove a profile at any time.{' '}
+        A member can ask us to change or remove a profile at any time.{' '}
         <Link className="textLink" to="/contact">Contact us</Link>
       </p>
     </div>

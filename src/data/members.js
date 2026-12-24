@@ -3,28 +3,122 @@
 // member agreed to show to everybody. A person who is not in this file has no
 // page. Never add student numbers, ID numbers, email addresses or phone numbers.
 
-import { EXECUTIVE_STAFF, SENIOR_MEMBERS } from './guild.js';
+import { EXECUTIVE_STAFF, PROJECTS, SENIOR_MEMBERS } from './guild.js';
 
 /**
  * @typedef {object} Member
  * @property {string} name
  * @property {string} role
  * @property {string} group One of GROUPS.
- * @property {string} [photo] A file in public/photos/members. Without it, the card shows the initials.
+ * @property {string} [photo] A cut-out with a clear background (864 x 640) in public/photos/members. Without it, the card shows the initials.
  * @property {string} [website] An https address that the member chose.
- * @property {string[]} [projects] Ids from PROJECTS that the member agreed to be named on.
  */
 
 /** The order of the groups on the page. */
 export const GROUPS = ['Executive staff', 'Council', 'Members'];
 
-/** The officers come from guild.js. Add all other members here. @type {Member[]} */
-const OTHER_MEMBERS = [];
+/** All members who are not officers, by last name. */
+const OTHER_MEMBERS = [
+  'Sean Myco R. Alcala',
+  'Jan Aris P. Andrade',
+  'Margarett Shine E. Arevalo',
+  'Lian Grace A. Belejerdo',
+  'Rechmart T. Caballero',
+  'Maelbert C. Colesio',
+  'Rob Edward I. Contado',
+  'Adrian P. Coscolluela',
+  'Kim L. Cosepe',
+  'Atheena Hylshein C. Crisostomo',
+  'Ramelie Jane S. Cuarez',
+  'Al Jairus T. Dela Cruz',
+  'Charles Francis V. Dela Ostia',
+  'Geoffrey Jheanne P. Dollentas',
+  'Anuel Epifan B. Inosanto',
+  'Clyde D. Jarandilla',
+  'Franz Benielle B. Lasap',
+  'Sheila Sophie Mae M. Macavinta',
+  'Kurt Vergel A. Mariano',
+  'Renz Joshua V. Nedic',
+  'Jasper Andrew E. Pangan',
+  'Renzel Parohinog',
+  'Ashera Gail L. Parrocha',
+  'Mara T. Remaneses',
+  'Reid Jeirmaine M. Reyes',
+  'Isaiah Gemar C. Roldan',
+  'Micah Angelu S. Sabala',
+  'Kenzo I. Soguilon',
+  'Julian Jade D. Tolentino',
+];
 
-/** More details for an officer, by full name. @type {Record<string, Partial<Member>>} */
+/** The Guild members in each project team, by project id. @type {Record<string, string[]>} */
+const TEAMS = {
+  aqone: [
+    'Lenard Angelo A. Olajay',
+    'Doreen Kay P. Lachica',
+    'Daniel Joseph R. Orlina',
+    'Arnold R. Paghunasan',
+    'Jade N. Salvador',
+  ],
+  poultri: [
+    'Aldrin Kyle Delfin',
+    'Lance Kyle F. Ebue',
+    'Nadah Isidro',
+    'Ralph Xavier Z. Macabante',
+  ],
+  anihub: [
+    'Terrance Evan I. Clark',
+    'Rod Michael I. Contado',
+    'John Emmanuel T. Suante',
+  ],
+  'starcrop-seamly': [
+    'Arnold R. Paghunasan',
+    'Isaiah Gemar C. Roldan',
+    'Micah Angelu S. Sabala',
+  ],
+  cyberguild: [
+    'Rance Ashriel R. Sabino',
+    'Terrance Evan I. Clark',
+    'Aldrin Kyle Delfin',
+    'John Emmanuel T. Suante',
+  ],
+  tabang: [
+    'Lenard Angelo A. Olajay',
+    'Rod Michael I. Contado',
+    'Aldrin Kyle Delfin',
+    'John Emmanuel T. Suante',
+  ],
+  gasup365: [
+    'Lenard Angelo A. Olajay',
+    'Terrance Evan I. Clark',
+    'Aldrin Kyle Delfin',
+    'Arnold R. Paghunasan',
+    'John Emmanuel T. Suante',
+  ],
+  'can-clash': [
+    'Ralph Xavier Z. Macabante',
+    'Kristian L. Regidor',
+    'Rod Michael I. Contado',
+  ],
+  handa: [
+    'Terrance Evan I. Clark',
+  ],
+  ausan: [
+    'Aldrin Kyle Delfin',
+  ],
+  'tetrue-lite': [
+    'Terrance Evan I. Clark',
+  ],
+};
+
+/** A photo or a website that a member asked us to show, by full name. @type {Record<string, Partial<Member>>} */
 const DETAILS = {
-  'Terrance Evan I. Clark': { projects: ['tetrue-lite'] },
-  'Aldrin Kyle Delfin': { projects: ['ausan'] },
+  'Lenard Angelo A. Olajay': { photo: 'lenard-angelo-a-olajay.webp' },
+  'Daniel Joseph R. Orlina': { photo: 'daniel-joseph-r-orlina.webp' },
+  'Kristian L. Regidor': { photo: 'kristian-l-regidor.webp' },
+  'Lance Kyle F. Ebue': { photo: 'lance-kyle-f-ebue.webp' },
+  'Jade N. Salvador': { photo: 'jade-n-salvador.webp' },
+  'John Emmanuel T. Suante': { photo: 'john-emmanuel-t-suante.webp' },
+  'Ralph Xavier Z. Macabante': { photo: 'ralph-xavier-z-macabante.webp' },
 };
 
 const slug = (/** @type {string} */ name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -38,12 +132,19 @@ const initials = (name) => {
 export const MEMBERS = [
   ...EXECUTIVE_STAFF.map((person) => ({ ...person, group: 'Executive staff' })),
   ...SENIOR_MEMBERS.map((name) => ({ name, role: 'Council member', group: 'Council' })),
-  ...OTHER_MEMBERS,
+  ...OTHER_MEMBERS.map((name) => ({ name, role: 'Member', group: 'Members' })),
 ].map((/** @type {Member} */ member) => ({
   ...member,
   ...DETAILS[member.name],
   id: slug(member.name),
   initials: initials(member.name),
+  projects: PROJECTS.filter((project) => TEAMS[project.id]?.includes(member.name)),
 }));
+
+// Stops the build when a team has a wrong project id or a name that is not on the list.
+for (const [id, names] of Object.entries(TEAMS)) {
+  if (!PROJECTS.some((project) => project.id === id)) throw new Error(`Unknown project: ${id}`);
+  for (const name of names) if (!MEMBERS.some((member) => member.name === name)) throw new Error(`Unknown member: ${name}`);
+}
 
 /** @typedef {typeof MEMBERS[number]} ListedMember */

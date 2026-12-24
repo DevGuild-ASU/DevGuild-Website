@@ -2,7 +2,7 @@
 
 import { Link, useParams } from 'react-router-dom';
 import MemberCard from '../components/MemberCard.jsx';
-import { GUILD_NAME, photo, PROJECTS } from '../data/guild.js';
+import { GUILD_NAME, photo } from '../data/guild.js';
 import { MEMBERS } from '../data/members.js';
 import NotFound from './NotFound.jsx';
 import styles from './Members.module.css';
@@ -12,8 +12,6 @@ export default function MemberProfile() {
   const { id } = useParams();
   const member = MEMBERS.find((item) => item.id === id);
   if (!member) return <NotFound />;
-
-  const projects = PROJECTS.filter((project) => member.projects?.includes(project.id));
 
   return (
     <div className={styles.profile}>
@@ -35,11 +33,11 @@ export default function MemberProfile() {
             <p>This person is a member of the {GUILD_NAME} at Aklan State University in Kalibo.</p>
           </section>
 
-          {projects.length > 0 && (
+          {member.projects.length > 0 && (
             <section>
               <h2>Projects</h2>
               <ul>
-                {projects.map((project) => (
+                {member.projects.map((project) => (
                   <li key={project.id}>
                     <Link to={`/explore#${project.id}`}>{project.name}</Link>
                     <p>{project.text}</p>
