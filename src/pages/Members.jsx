@@ -17,7 +17,7 @@ export default function Members() {
 
   const words = plain(search).split(/\s+/).filter(Boolean);
   const found = MEMBERS.filter((member) => {
-    const text = plain([member.name, member.role, ...member.projects.map((project) => project.name)].join(' '));
+    const text = plain([member.name, member.role, member.standing, ...member.projects.map((project) => project.name)].join(' '));
     return (filter === FILTERS[0] || member.group === filter) && words.every((word) => text.includes(word));
   });
 
