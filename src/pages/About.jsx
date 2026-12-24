@@ -1,7 +1,7 @@
 // @ts-check
 
 import { Link } from 'react-router-dom';
-import { EXECUTIVE_STAFF, SENIOR_MEMBERS, photo, video } from '../data/guild.js';
+import { photo, video } from '../data/guild.js';
 import { MEMBERS } from '../data/members.js';
 import styles from './About.module.css';
 
@@ -142,7 +142,7 @@ export default function About() {
               Preserve the Guild’s knowledge, processes, and projects through a culture of documentation and continuity.
             </li>
             <li>
-              Strengthen governance through the Council to guide growth, resolve conflict, and protect our core values.
+              Strengthen governance to guide growth, resolve conflict, and protect our core values.
             </li>
             <li>
               Invest in succession planning and institutional memory so each generation inherits a stronger foundation.
@@ -170,33 +170,6 @@ export default function About() {
             </div>
           ))}
         </dl>
-      </section>
-
-      {/* ── EXECUTIVE STAFF & COUNCIL ───────────────────────── */}
-      <section className={styles.people} aria-labelledby="staff-title">
-        <h2 id="staff-title">Executive staff</h2>
-        <ul className={styles.staff}>
-          {EXECUTIVE_STAFF.map(({ name, role }) => (
-            <li key={name}>
-              <strong>{name}</strong>
-              <span>{role}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className={styles.council} aria-labelledby="council-title">
-        <div className={styles.councilGrid}>
-          <div className={styles.councilHead}>
-            <h2 id="council-title">The Council</h2>
-            <p>Our senior members guide the Guild’s growth, resolve conflict and protect our core values.</p>
-          </div>
-          <ul role="list">
-            {SENIOR_MEMBERS.map((name) => (
-              <li key={name}>{name}</li>
-            ))}
-          </ul>
-        </div>
       </section>
 
       {/* ── CTA BOX ──────────────────────────────────────────── */}
