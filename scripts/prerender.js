@@ -7,7 +7,6 @@
 // The environment variable SITE_URL is the full address of the site.
 
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { dirname } from 'node:path';
 import { FACEBOOK_URL, GUILD_NAME, NOT_FOUND, PAGES, render } from '../.prerender/entry-server.js';
 
 const DIST = new URL('../dist/', import.meta.url);
@@ -20,7 +19,7 @@ const escape = (/** @type {string} */ text) =>
 
 const write = async (/** @type {string} */ file, /** @type {string} */ text) => {
   const url = new URL(file, DIST);
-  await mkdir(dirname(url.pathname), { recursive: true });
+  await mkdir(new URL('.', url), { recursive: true });
   await writeFile(url, text);
 };
 
@@ -48,14 +47,14 @@ const structuredData = {
   ],
 };
 
-/** @param {{ path?: string, title: string, description: string }} page @param {string[]} fonts */
+/** @param {{ path?: string, title: string, description: string, noindex?: boolean }} page @param {string[]} fonts */
 function headFor(page, fonts) {
   const tags = [
     `<title>${escape(page.title)}</title>`,
     `<meta name="description" content="${escape(page.description)}" />`,
     ...fonts.map((href) => `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin />`),
   ];
-  if (!page.path || hidden) tags.push('<meta name="robots" content="noindex" />');
+  if (!page.path || page.noindex || hidden) tags.push('<meta name="robots" content="noindex" />');
   if (page.path) {
     const address = siteUrl + page.path;
     tags.push(
@@ -97,7 +96,7 @@ for (const { page, file } of files) {
   await write(file, html);
 }
 
-const urls = PAGES.map((page) => `  <url><loc>${siteUrl}${page.path}</loc></url>`).join('\n');
+const urls = PAGES.filter((page) => !page.noindex).map((page) => `  <url><loc>${siteUrl}${page.path}</loc></url>`).join('\n');
 await write(
   'sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,

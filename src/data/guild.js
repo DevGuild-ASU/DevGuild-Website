@@ -11,6 +11,30 @@ export const photo = (path) => `${import.meta.env.BASE_URL}photos/${path}`;
 /** @param {string} path */
 export const video = (path) => `${import.meta.env.BASE_URL}video/${path}`;
 
+/** Current executive staff. The first one, the President, gets the wide nameplate. */
+export const EXECUTIVE_STAFF = [
+  { name: 'Lenard Angelo A. Olajay', role: 'President' },
+  { name: 'Rodjie Arthur P. Ausan', role: 'Executive Secretary' },
+  { name: 'Terrance Evan I. Clark', role: 'Chief Technology Officer' },
+  { name: 'Rod Michael I. Contado', role: 'Chief Human Resources Officer' },
+  { name: 'Doreen Kay P. Lachica', role: 'Chief Creatives Officer' },
+  { name: 'Matter Leouise T. Marte', role: 'Chief Operating Officer' },
+  { name: 'Daniel Joseph R. Orlina', role: 'Chief Network and Externals Officer' },
+  { name: 'Kristian L. Regidor', role: 'Chief Community Development Officer' },
+  { name: 'Rance Ashriel R. Sabino', role: 'Chief Finance Officer' },
+];
+
+/** The senior members, who form the Council. */
+export const SENIOR_MEMBERS = [
+  'Aldrin Kyle Delfin',
+  'Lance Kyle F. Ebue',
+  'Jade N. Salvador',
+  'Nadah Isidro',
+  'Arnold R. Paghunasan',
+  'John Emmanuel T. Suante',
+  'Ralph Xavier Z. Macabante',
+];
+
 /** Recognitions in 2026, oldest first. `top` marks a first place. */
 export const RESULTS = [
   { result: 'Top 4', project: 'Handa360', event: 'KomsaiHack: RiskReady, UP Visayas', date: 'March' },
@@ -53,7 +77,7 @@ export const PROJECTS = [
   {
     id: 'poultri',
     name: 'Poultri',
-    team: 'AgriTech',
+    team: 'Team AgriTech',
     text: 'Poultri helps small and medium poultry farms notice problems early. It tells workers which poultry house to check first.',
     how: 'It compares camera images, temperature, humidity and daily farm records with what is normal for each poultry house. A small computer on the farm does this work, so monitoring continues when the internet stops. Alerts go to the app or by SMS.',
     more: 'It won second place at the DOST RSTW Student Startup Competition. At Western Visayas TechTalk 2026, the team won Best Pitch Deck and Best Pitcher.',
@@ -61,6 +85,7 @@ export const PROJECTS = [
     image: 'home-poultri.webp',
     alt: 'Four students show Poultri on a phone and on a laptop.',
     credit: 'DOST-STII',
+    logo: 'poultri.webp',
     home: true,
     videos: [{ file: 'poultri', title: 'How Poultri works', length: '2 and a half minutes', sound: true }],
   },
@@ -98,12 +123,13 @@ export const PROJECTS = [
     id: 'cyberguild',
     name: 'CyberGuild',
     team: 'CyberGuild',
-    text: 'CyberGuild is our cybersecurity team.',
+    text: 'CyberGuild is our cybersecurity team, dedicated to penetration testing and security hardening.',
     more: 'It finished in the top 5 at the HackForGov 5 regional round, a cybersecurity competition of the DICT.',
     outcome: 'Top 5 at HackForGov 5, Region VI',
     image: 'home-cyberguild.webp',
     alt: 'The CyberGuild team and its coaches hold their certificates at HackForGov 5.',
     credit: 'ASU Information Office',
+    logo: 'cyberguild.webp',
     home: true,
   },
   {
@@ -156,6 +182,21 @@ export const PROJECTS = [
     image: 'home-handa.webp',
     alt: 'A student presents a slide with the Handa360 app on a phone.',
     logo: 'handa.webp',
+  },
+  {
+    id: 'ausan',
+    name: 'Ausan Poultry System',
+    team: 'Aldrin Kyle Delfin',
+    text: 'A.P.S tracks the stock, deliveries, and money of Ausan Agri Trading in one shared record. The business sells poultry supplies and delivers chickens from its branches in Aklan and Antique.',
+    how: 'Staff record purchases and deliveries on a computer or phone. A paid delivery updates stock, sale, and payment together. If a branch lacks enough stock, nothing is saved. The system also flags low-stock products, and only the owner can see cost and profit.',
+    more: 'It replaces paper logs, notepads, and phone calls.',
+    outcome: 'Code on GitHub',
+    image: 'home-ausan.webp',
+    alt: 'The Stock screen of Ausan Poultry System shows the quantities at two branches and a low-stock alert.',
+    logo: 'ausan.webp',
+    videos: [{ file: 'ausan', title: 'Ausan Poultry System promo', length: '50 seconds', sound: true }],
+    link: 'https://github.com/kyledelfin2006/ausan-poultry-system',
+    linkText: 'See the code of Ausan Poultry System',
   },
   {
     id: 'tetrue-lite',
