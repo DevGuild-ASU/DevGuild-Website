@@ -3,50 +3,59 @@
 // member agreed to show to everybody. A person who is not in this file has no
 // page. Never add student numbers, ID numbers, email addresses or phone numbers.
 
-import { EXECUTIVE_STAFF, PROJECTS, SENIOR_MEMBERS } from './guild.js';
+import { CO_FOUNDERS, EXECUTIVE_STAFF, FOUNDER, PROJECTS, SENIOR_MEMBERS } from './guild.js';
 
 /**
  * @typedef {object} Member
  * @property {string} name
- * @property {string} role
- * @property {string} group One of GROUPS.
+ * @property {string} role The office, or the standing of a member without an office.
  * @property {string} [photo] A cut-out with a clear background (864 x 640) in public/photos/members. Without it, the card shows the initials.
  * @property {string} [website] An https address that the member chose.
  */
 
-/** The order of the groups on the page. */
-export const GROUPS = ['Executive staff', 'Council', 'Members'];
+/** The groups on the page, in order, with the standings in each group. @type {Record<string, string[]>} */
+const STANDINGS = {
+  Founders: ['Founder', 'Co-founder'],
+  'Founding members': ['Founding member'],
+  'New recruits': ['New recruit'],
+};
 
-/** All members who are not officers, by last name. */
-const OTHER_MEMBERS = [
+export const GROUPS = Object.keys(STANDINGS);
+
+/** Founding members without an office, by last name. */
+const OTHER_FOUNDING_MEMBERS = [
   'Sean Myco R. Alcala',
   'Jan Aris P. Andrade',
-  'Margarett Shine E. Arevalo',
   'Lian Grace A. Belejerdo',
-  'Rechmart T. Caballero',
-  'Maelbert C. Colesio',
-  'Rob Edward I. Contado',
-  'Adrian P. Coscolluela',
   'Kim L. Cosepe',
-  'Atheena Hylshein C. Crisostomo',
-  'Ramelie Jane S. Cuarez',
   'Al Jairus T. Dela Cruz',
-  'Charles Francis V. Dela Ostia',
   'Geoffrey Jheanne P. Dollentas',
   'Anuel Epifan B. Inosanto',
   'Clyde D. Jarandilla',
   'Franz Benielle B. Lasap',
-  'Sheila Sophie Mae M. Macavinta',
   'Kurt Vergel A. Mariano',
-  'Renz Joshua V. Nedic',
   'Jasper Andrew E. Pangan',
   'Renzel Parohinog',
-  'Ashera Gail L. Parrocha',
-  'Mara T. Remaneses',
-  'Reid Jeirmaine M. Reyes',
   'Isaiah Gemar C. Roldan',
   'Micah Angelu S. Sabala',
   'Kenzo I. Soguilon',
+];
+
+/** Members who joined in the recruitment of November and December 2026, by last name. */
+const NEW_RECRUITS = [
+  'Margarett Shine E. Arevalo',
+  'Rechmart T. Caballero',
+  'Maelbert C. Colesio',
+  'Rob Edward I. Contado',
+  'Adrian P. Coscolluela',
+  'Atheena Hylshein C. Crisostomo',
+  'Ramelie Jane S. Cuarez',
+  'Charles Francis V. Dela Ostia',
+  'Sheila Sophie Mae M. Macavinta',
+  'Renz Joshua V. Nedic',
+  'Ashera Gail L. Parrocha',
+  'Mara T. Remaneses',
+  'Reid Jeirmaine M. Reyes',
   'Julian Jade D. Tolentino',
 ];
 
@@ -134,23 +143,38 @@ const initials = (name) => {
   return words[0][0] + words[words.length - 1][0];
 };
 
+/** @param {string} name */
+const standingOf = (name) => {
+  if (name === FOUNDER) return 'Founder';
+  if (CO_FOUNDERS.includes(name)) return 'Co-founder';
+  return NEW_RECRUITS.includes(name) ? 'New recruit' : 'Founding member';
+};
+
+/** The founder and the co-founders come first, in the order of guild.js. @param {{ name: string }} member */
+const place = ({ name }) => {
+  const index = [FOUNDER, ...CO_FOUNDERS].indexOf(name);
+  return index < 0 ? Infinity : index;
+};
+
 export const MEMBERS = [
-  ...EXECUTIVE_STAFF.map((person) => ({ ...person, group: 'Executive staff' })),
-  ...SENIOR_MEMBERS.map((name) => ({ name, role: 'Council member', group: 'Council' })),
-  ...OTHER_MEMBERS.map((name) => ({ name, role: 'Member', group: 'Members' })),
+  ...EXECUTIVE_STAFF,
+  ...SENIOR_MEMBERS.map((name) => ({ name, role: 'Council member' })),
+  ...[...OTHER_FOUNDING_MEMBERS, ...NEW_RECRUITS].map((name) => ({ name, role: standingOf(name) })),
 ].map((/** @type {Member} */ member) => ({
   ...member,
   ...DETAILS[member.name],
   id: slug(member.name),
   initials: initials(member.name),
+  standing: standingOf(member.name),
+  group: GROUPS.find((group) => STANDINGS[group].includes(standingOf(member.name))),
   projects: PROJECTS.filter((project) => TEAMS[project.id]?.includes(member.name)),
-}));
+})).sort((a, b) => (place(a) === place(b) ? 0 : place(a) - place(b)));
 
 // Stops the build when a team has a wrong project id, or when a name is not on the list.
 for (const [id, names] of Object.entries(TEAMS)) {
   if (!PROJECTS.some((project) => project.id === id)) throw new Error(`Unknown project: ${id}`);
   for (const name of names) if (!MEMBERS.some((member) => member.name === name)) throw new Error(`Unknown member: ${name}`);
 }
-for (const name of Object.keys(DETAILS)) if (!MEMBERS.some((member) => member.name === name)) throw new Error(`Unknown member: ${name}`);
+for (const name of [FOUNDER, ...CO_FOUNDERS, ...Object.keys(DETAILS)]) if (!MEMBERS.some((member) => member.name === name)) throw new Error(`Unknown member: ${name}`);
 
 /** @typedef {typeof MEMBERS[number]} ListedMember */

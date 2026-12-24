@@ -23,6 +23,7 @@ export default function MemberCard({ member, large = false }) {
       </div>
       <div className={styles.band}>
         <p>{member.role}</p>
+        {member.standing !== member.role && <p className={styles.standing}>{member.standing}</p>}
         {!large && member.projects.length > 0 && (
           <p className={styles.projects}>{member.projects.map((project) => project.name).join(', ')}</p>
         )}

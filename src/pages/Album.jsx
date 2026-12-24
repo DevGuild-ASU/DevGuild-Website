@@ -10,7 +10,7 @@ export default function Album() {
     { src: 'featured-cover-3.jpg', alt: 'Finalist poster of The Vibe Coders 67', label: 'Handa360, Top 4 at KomsaiHack, March' },
     { src: 'featured-cover-2.jpg', alt: 'Finalist poster of team Tabang', label: 'Tabang, Top 6 at KomsaiHack, March' },
     { src: 'events/gasup.webp', alt: 'The five members of GasUp365 answer questions on stage', label: 'GasUp365 at Ready, Spark, Charge, May' },
-    { src: 'acquaintance-party.webp', alt: 'Members sit in a circle outdoors at the acquaintance party', label: 'Acquaintance party, August' },
+    { src: 'first-meeting.webp', alt: 'Members sit in a circle outdoors at the first meeting of the Guild', label: 'Our first meeting, before accreditation, August' },
     { src: 'aquanons/ai-fest-team.jpg', alt: 'The Aquanons team in front of the AI Fest banner', label: 'Aquanons, 2nd place at AI Fest, August' },
     { src: 'events/aspire.webp', alt: 'The Aquanons team holds its certificate at the ASPIRE Demo Day', label: 'AqOne, most innovative at DTI ASPIRE, September' },
     { src: 'events/csfest.webp', alt: 'The Poultri team holds its certificates at CS-Fest', label: 'Poultri, 3rd place at CS-Fest 2.0, September' },

@@ -7,6 +7,13 @@ import { MEMBERS } from '../data/members.js';
 import NotFound from './NotFound.jsx';
 import styles from './Members.module.css';
 
+const ABOUT_STANDING = {
+  Founder: `This person started the ${GUILD_NAME} at Aklan State University in Kalibo.`,
+  'Co-founder': `This person helped to start the ${GUILD_NAME} at Aklan State University in Kalibo.`,
+  'Founding member': `This person is one of the first members of the ${GUILD_NAME} at Aklan State University in Kalibo.`,
+  'New recruit': `This person is a new member of the ${GUILD_NAME} at Aklan State University in Kalibo.`,
+};
+
 /** The page that the QR code of a member ID can open. */
 export default function MemberProfile() {
   const { id } = useParams();
@@ -29,8 +36,8 @@ export default function MemberProfile() {
 
         <div className={styles.details}>
           <section>
-            <h2>Guild member</h2>
-            <p>This person is a member of the {GUILD_NAME} at Aklan State University in Kalibo.</p>
+            <h2>{member.standing}</h2>
+            <p>{ABOUT_STANDING[member.standing]}</p>
           </section>
 
           {member.website && (

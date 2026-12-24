@@ -2,7 +2,14 @@
 
 import { Link } from 'react-router-dom';
 import { EXECUTIVE_STAFF, SENIOR_MEMBERS, photo, video } from '../data/guild.js';
+import { MEMBERS } from '../data/members.js';
 import styles from './About.module.css';
+
+const CREDITS = [
+  { title: 'Founder', standing: 'Founder' },
+  { title: 'Co-founders', standing: 'Co-founder' },
+  { title: 'Founding members', standing: 'Founding member' },
+].map(({ title, standing }) => ({ title, people: MEMBERS.filter((member) => member.standing === standing) }));
 
 export default function About() {
   return (
@@ -143,6 +150,27 @@ export default function About() {
           </ul>
         </article>
       </div>
+
+      {/* ── FOUNDERS ─────────────────────────────────────────── */}
+      <section className={styles.founders} aria-labelledby="founders-title">
+        <h2 id="founders-title">The people who started the Guild</h2>
+        <dl>
+          {CREDITS.map(({ title, people }) => (
+            <div key={title}>
+              <dt>{title}</dt>
+              <dd>
+                <ul>
+                  {people.map(({ id, name }) => (
+                    <li key={id}>
+                      <Link to={`/members/${id}/`}>{name}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
       {/* ── EXECUTIVE STAFF & COUNCIL ───────────────────────── */}
       <section className={styles.people} aria-labelledby="staff-title">
