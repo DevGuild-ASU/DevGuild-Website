@@ -11,7 +11,7 @@ export const photo = (path) => `${import.meta.env.BASE_URL}photos/${path}`;
 /** @param {string} path */
 export const video = (path) => `${import.meta.env.BASE_URL}video/${path}`;
 
-/** Current executive staff. The first one, the President, gets the wide nameplate. */
+/** Current executive staff. */
 export const EXECUTIVE_STAFF = [
   { name: 'Lenard Angelo A. Olajay', role: 'President' },
   { name: 'Rodjie Arthur P. Ausan', role: 'Executive Secretary' },
