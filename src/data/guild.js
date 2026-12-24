@@ -35,6 +35,22 @@ export const SENIOR_MEMBERS = [
   'Ralph Xavier Z. Macabante',
 ];
 
+export const FOUNDER = 'Lenard Angelo A. Olajay';
+
+export const CO_FOUNDERS = [
+  'Aldrin Kyle Delfin',
+  'Terrance Evan I. Clark',
+  'Arnold R. Paghunasan',
+  'John Emmanuel T. Suante',
+  'Daniel Joseph R. Orlina',
+  'Lance Kyle F. Ebue',
+  'Kristian L. Regidor',
+  'Jade N. Salvador',
+  'Rodjie Arthur P. Ausan',
+  'Rod Michael I. Contado',
+  'Rance Ashriel R. Sabino',
+];
+
 /** Recognitions in 2026, oldest first. `top` marks a first place. */
 export const RESULTS = [
   { result: 'Top 4', project: 'Handa360', event: 'KomsaiHack: RiskReady, UP Visayas', date: 'March' },

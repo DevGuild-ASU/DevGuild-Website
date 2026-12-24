@@ -6,11 +6,11 @@
   height: 100%;
 }
 
-.card[data-group='Council'] {
+.card[data-group='Founding members'] {
   --field: linear-gradient(200deg, #ffd35c, var(--amber) 50%, #ec9400);
 }
 
-.card[data-group='Members'] {
+.card[data-group='New recruits'] {
   --field: linear-gradient(200deg, #f3f6ea, #dbe4c4 50%, #b9c896);
 }
 
@@ -78,6 +78,10 @@
   color: var(--white);
   font-weight: 600;
   line-height: 1.3;
+}
+
+.standing {
+  font-weight: 400;
 }
 
 .projects {

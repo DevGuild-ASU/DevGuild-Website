@@ -9,11 +9,12 @@ import {
   checkIn, cleanEvent, endSession, getServerSnapshot, getSnapshot, load, remove, startSession, subscribe, sync, toCsv, today,
 } from '../attendance/store.js';
 import { codeFrom } from '../data/codes.js';
-import { GUILD_NAME, photo } from '../data/guild.js';
+import { EXECUTIVE_STAFF, GUILD_NAME, SENIOR_MEMBERS, photo } from '../data/guild.js';
 import { MEMBERS } from '../data/members.js';
 import styles from './Scan.module.css';
 
-const OFFICERS = MEMBERS.filter((member) => member.group !== 'Members');
+/** The executive staff and the Council. */
+const OFFICERS = [...EXECUTIVE_STAFF.map((person) => person.name), ...SENIOR_MEMBERS];
 const plain = (/** @type {string} */ text) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 const STATUS_TEXT = {
@@ -75,7 +76,7 @@ function Start({ data }) {
       <label htmlFor="officer">Officer who scans</label>
       <select id="officer" required value={officer} onChange={(e) => setOfficer(e.target.value)}>
         <option value="">Choose your name</option>
-        {OFFICERS.map((member) => <option key={member.code}>{member.name}</option>)}
+        {OFFICERS.map((name) => <option key={name}>{name}</option>)}
       </select>
       <label htmlFor="event">Event name</label>
       <input
