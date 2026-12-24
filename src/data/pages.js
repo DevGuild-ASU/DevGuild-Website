@@ -3,8 +3,9 @@
 // show. The sitemap also comes from this list.
 
 import { GUILD_NAME } from './guild.js';
+import { MEMBERS } from './members.js';
 
-/** @type {{ path: string, title: string, description: string }[]} */
+/** Search engines do not list a page with `noindex`. @type {{ path: string, title: string, description: string, noindex?: boolean }[]} */
 export const PAGES = [
   {
     path: '/',
@@ -24,6 +25,11 @@ export const PAGES = [
     description: 'Photos of our student teams at hackathons, pitching events and Guild activities in Aklan and Iloilo.',
   },
   {
+    path: '/members',
+    title: `Members | ${GUILD_NAME}`,
+    description: 'The officers and members of the student developer organization of Aklan State University in Kalibo.',
+  },
+  {
     path: '/about',
     title: `About us | ${GUILD_NAME}`,
     description: 'The mission, vision, goals and officers of the student developer organization of Aklan State University in Kalibo.',
@@ -38,6 +44,12 @@ export const PAGES = [
     title: `Privacy policy | ${GUILD_NAME}`,
     description: `How the ${GUILD_NAME} handles personal information on this website.`,
   },
+  ...MEMBERS.map(({ id, name, role }) => ({
+    path: `/members/${id}`,
+    title: `${name} | ${GUILD_NAME}`,
+    description: `${role} of the ${GUILD_NAME}.`,
+    noindex: true,
+  })),
 ];
 
 export const NOT_FOUND = {

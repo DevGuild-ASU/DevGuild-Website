@@ -1,0 +1,117 @@
+.card {
+  --field: linear-gradient(200deg, #d2e925, var(--lime) 50%, #6b9408);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+}
+
+.card[data-group='Council'] {
+  --field: linear-gradient(200deg, #ffd35c, var(--amber) 50%, #ec9400);
+}
+
+.portrait {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.6;
+  margin-inline: 14px;
+  background:
+    radial-gradient(rgba(32, 41, 32, 0.32) 1.3px, transparent 1.7px) 0 0 / 9px 9px,
+    var(--field);
+  clip-path: polygon(0 12%, 9% 0, 62% 0, 67% 6%, 92% 6%, 100% 18%, 100% 100%, 0 100%);
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+.portrait span {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-style: italic;
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1;
+}
+
+/* A clip cuts off a normal border, so the padding makes the border */
+.plate {
+  position: relative;
+  display: grid;
+  margin-top: -20px;
+  padding: 3px;
+  background: var(--ink);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+}
+
+.plate > * {
+  display: grid;
+  align-content: center;
+  min-height: 5.4rem;
+  padding: 14px 18px;
+  background: var(--white);
+  clip-path: polygon(0 0, calc(100% - var(--cut) + 1px) 0, 100% calc(var(--cut) - 1px), 100% 100%, 0 100%);
+  color: var(--color-primary);
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.15;
+}
+
+.role {
+  display: flex;
+  align-items: center;
+  min-height: 4.1rem;
+  /* Hides a hairline between the plate and the band */
+  margin-top: -1px;
+  padding: 8px 21px;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+  color: var(--white);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+@media (max-width: 560px) {
+  .card:not(.large) .portrait {
+    margin-inline: 8px;
+  }
+
+  .card:not(.large) .portrait span {
+    font-size: 3rem;
+  }
+
+  .card:not(.large) .plate > * {
+    min-height: 5.6rem;
+    padding: 14px 12px 10px;
+    font-size: 1.08rem;
+  }
+
+  .card:not(.large) .role {
+    min-height: 5rem;
+    padding: 8px 15px;
+  }
+}
+
+.large .portrait {
+  margin-inline: 28px;
+  aspect-ratio: 1.35;
+}
+
+.large .portrait span {
+  font-size: clamp(6rem, 14vw, 9.5rem);
+}
+
+.large .plate > * {
+  min-height: 8rem;
+  padding: 24px 28px;
+  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+  letter-spacing: -0.01em;
+}
+
+.large .role {
+  padding-inline: 31px;
+  font-size: 1.2rem;
+}

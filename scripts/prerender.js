@@ -53,14 +53,14 @@ const structuredData = {
   ],
 };
 
-/** @param {{ path?: string, title: string, description: string }} page @param {string[]} fonts */
+/** @param {{ path?: string, title: string, description: string, noindex?: boolean }} page @param {string[]} fonts */
 function headFor(page, fonts) {
   const tags = [
     `<title>${escape(page.title)}</title>`,
     `<meta name="description" content="${escape(page.description)}" />`,
     ...fonts.map((href) => `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin />`),
   ];
-  if (!page.path || hidden) tags.push('<meta name="robots" content="noindex" />');
+  if (!page.path || page.noindex || hidden) tags.push('<meta name="robots" content="noindex" />');
   if (env.GOOGLE_SITE_VERIFICATION) {
     tags.push(`<meta name="google-site-verification" content="${escape(env.GOOGLE_SITE_VERIFICATION)}" />`);
   }
@@ -121,7 +121,7 @@ if (movedTo) {
     await write(file, html);
   }
 
-  const urls = PAGES.map((page) => `  <url><loc>${siteUrl}${page.path}</loc></url>`).join('\n');
+  const urls = PAGES.filter((page) => !page.noindex).map((page) => `  <url><loc>${siteUrl}${page.path}</loc></url>`).join('\n');
   await write(
     'sitemap.xml',
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
