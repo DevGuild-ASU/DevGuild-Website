@@ -112,13 +112,18 @@ const TEAMS = {
 
 /** A photo or a website that a member asked us to show, by full name. @type {Record<string, Partial<Member>>} */
 const DETAILS = {
-  'Lenard Angelo A. Olajay': { photo: 'lenard-angelo-a-olajay.webp' },
+  'Lenard Angelo A. Olajay': { photo: 'lenard-angelo-a-olajay.webp', website: 'https://lenardangeloolajay.onrender.com/' },
+  'Terrance Evan I. Clark': { photo: 'terrance-evan-i-clark.webp' },
+  'Doreen Kay P. Lachica': { photo: 'doreen-kay-p-lachica.webp' },
   'Daniel Joseph R. Orlina': { photo: 'daniel-joseph-r-orlina.webp' },
   'Kristian L. Regidor': { photo: 'kristian-l-regidor.webp' },
+  'Aldrin Kyle Delfin': { website: 'https://delfin-portfolio.onrender.com/' },
   'Lance Kyle F. Ebue': { photo: 'lance-kyle-f-ebue.webp' },
   'Jade N. Salvador': { photo: 'jade-n-salvador.webp' },
-  'John Emmanuel T. Suante': { photo: 'john-emmanuel-t-suante.webp' },
+  'John Emmanuel T. Suante': { photo: 'john-emmanuel-t-suante.webp', website: 'https://emmsu64.vercel.app/' },
   'Ralph Xavier Z. Macabante': { photo: 'ralph-xavier-z-macabante.webp' },
+  'Adrian P. Coscolluela': { website: 'https://dreitoti.vercel.app/' },
+  'Kenzo I. Soguilon': { photo: 'kenzo-i-soguilon.webp' },
 };
 
 const slug = (/** @type {string} */ name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -141,10 +146,11 @@ export const MEMBERS = [
   projects: PROJECTS.filter((project) => TEAMS[project.id]?.includes(member.name)),
 }));
 
-// Stops the build when a team has a wrong project id or a name that is not on the list.
+// Stops the build when a team has a wrong project id, or when a name is not on the list.
 for (const [id, names] of Object.entries(TEAMS)) {
   if (!PROJECTS.some((project) => project.id === id)) throw new Error(`Unknown project: ${id}`);
   for (const name of names) if (!MEMBERS.some((member) => member.name === name)) throw new Error(`Unknown member: ${name}`);
 }
+for (const name of Object.keys(DETAILS)) if (!MEMBERS.some((member) => member.name === name)) throw new Error(`Unknown member: ${name}`);
 
 /** @typedef {typeof MEMBERS[number]} ListedMember */
