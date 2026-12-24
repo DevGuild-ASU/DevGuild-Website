@@ -6,11 +6,11 @@
   height: 100%;
 }
 
-.card[data-group='Founding members'] {
+.card[data-group='Council'] {
   --field: linear-gradient(200deg, #ffd35c, var(--amber) 50%, #ec9400);
 }
 
-.card[data-group='New recruits'] {
+.card[data-group='Members'] {
   --field: linear-gradient(200deg, #f3f6ea, #dbe4c4 50%, #b9c896);
 }
 

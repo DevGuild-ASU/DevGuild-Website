@@ -9,18 +9,13 @@ import { CO_FOUNDERS, EXECUTIVE_STAFF, FOUNDER, PROJECTS, SENIOR_MEMBERS } from 
  * @typedef {object} Member
  * @property {string} name
  * @property {string} role The office, or the standing of a member without an office.
+ * @property {string} group One of GROUPS.
  * @property {string} [photo] A cut-out with a clear background (864 x 640) in public/photos/members. Without it, the card shows the initials.
  * @property {string} [website] An https address that the member chose.
  */
 
-/** The groups on the page, in order, with the standings in each group. @type {Record<string, string[]>} */
-const STANDINGS = {
-  Founders: ['Founder', 'Co-founder'],
-  'Founding members': ['Founding member'],
-  'New recruits': ['New recruit'],
-};
-
-export const GROUPS = Object.keys(STANDINGS);
+/** The order of the groups on the page. */
+export const GROUPS = ['Executive staff', 'Council', 'Members'];
 
 /** Founding members without an office, by last name. */
 const OTHER_FOUNDING_MEMBERS = [
@@ -150,23 +145,22 @@ const standingOf = (name) => {
   return NEW_RECRUITS.includes(name) ? 'New recruit' : 'Founding member';
 };
 
-/** The founder and the co-founders come first, in the order of guild.js. @param {{ name: string }} member */
+/** In each group, the founder and the co-founders come first, in the order of guild.js. @param {{ name: string }} member */
 const place = ({ name }) => {
   const index = [FOUNDER, ...CO_FOUNDERS].indexOf(name);
   return index < 0 ? Infinity : index;
 };
 
 export const MEMBERS = [
-  ...EXECUTIVE_STAFF,
-  ...SENIOR_MEMBERS.map((name) => ({ name, role: 'Council member' })),
-  ...[...OTHER_FOUNDING_MEMBERS, ...NEW_RECRUITS].map((name) => ({ name, role: standingOf(name) })),
+  ...EXECUTIVE_STAFF.map((person) => ({ ...person, group: 'Executive staff' })),
+  ...SENIOR_MEMBERS.map((name) => ({ name, role: 'Council member', group: 'Council' })),
+  ...[...OTHER_FOUNDING_MEMBERS, ...NEW_RECRUITS].map((name) => ({ name, role: standingOf(name), group: 'Members' })),
 ].map((/** @type {Member} */ member) => ({
   ...member,
   ...DETAILS[member.name],
   id: slug(member.name),
   initials: initials(member.name),
   standing: standingOf(member.name),
-  group: GROUPS.find((group) => STANDINGS[group].includes(standingOf(member.name))),
   projects: PROJECTS.filter((project) => TEAMS[project.id]?.includes(member.name)),
 })).sort((a, b) => (place(a) === place(b) ? 0 : place(a) - place(b)));
 
