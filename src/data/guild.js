@@ -49,6 +49,7 @@ export const CO_FOUNDERS = [
   'Rodjie Arthur P. Ausan',
   'Rod Michael I. Contado',
   'Rance Ashriel R. Sabino',
+  'Ralph Xavier Z. Macabante',
 ];
 
 /** Recognitions in 2026, oldest first. `top` marks a first place. */
