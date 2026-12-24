@@ -1,0 +1,258 @@
+.page {
+  padding-top: clamp(48px, 7vw, 88px);
+  padding-bottom: clamp(56px, 7vw, 96px);
+}
+
+.page h1 {
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  letter-spacing: -0.02em;
+}
+
+.intro {
+  margin: 18px 0 40px;
+  font-size: 1.2rem;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: minmax(0, 22rem) auto 1fr;
+  gap: 20px 32px;
+  align-items: end;
+  margin-bottom: 48px;
+  padding-bottom: 28px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.search label,
+.tools legend {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.search input {
+  width: 100%;
+  height: 48px;
+  padding: 8px 14px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 1.1rem;
+}
+
+.search input:focus-visible {
+  outline-offset: 0;
+}
+
+.tools fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 0;
+}
+
+.tools fieldset label {
+  position: relative;
+  cursor: pointer;
+}
+
+.tools fieldset input {
+  position: absolute;
+  opacity: 0;
+}
+
+.tools fieldset span {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding: 6px 16px;
+  border: 2px solid var(--color-line);
+  font-weight: 600;
+}
+
+.tools fieldset label:hover span {
+  border-color: var(--ink);
+}
+
+.tools fieldset input:checked + span {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--lime-bright);
+}
+
+.tools fieldset input:focus-visible + span {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.tools > p {
+  line-height: 48px;
+  white-space: nowrap;
+  color: var(--color-muted);
+  text-align: right;
+}
+
+.group {
+  margin-bottom: 64px;
+}
+
+.group h2 {
+  margin-bottom: 24px;
+  font-size: 2.1rem;
+}
+
+.group ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 32px 20px;
+}
+
+.group a {
+  display: block;
+  height: 100%;
+  transition: transform 0.2s ease;
+}
+
+.group a:hover {
+  transform: translateY(-6px);
+}
+
+.group a:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.empty {
+  margin-bottom: 64px;
+}
+
+.empty p {
+  margin-bottom: 20px;
+  font-size: 1.2rem;
+}
+
+.note {
+  max-width: 44rem;
+  color: var(--color-muted);
+}
+
+/* One profile */
+.profile {
+  background:
+    radial-gradient(rgba(56, 82, 0, 0.34) 1.3px, transparent 1.7px) 0 0 / 9px 9px,
+    linear-gradient(200deg, #c8e424, var(--lime) 55%, #86ac00);
+}
+
+.profileLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+  min-height: calc(100vh - var(--header-height));
+  padding-block: clamp(40px, 6vw, 80px);
+}
+
+.idCard {
+  padding: 24px 24px 28px;
+  background: var(--paper);
+  box-shadow: inset 0 8px 0 var(--amber);
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+}
+
+.guild {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 20px;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.2;
+}
+
+.guild span {
+  display: block;
+  color: var(--color-primary);
+  font-size: 0.95rem;
+}
+
+.details {
+  padding: clamp(24px, 4vw, 44px);
+  background: var(--white);
+  clip-path: var(--clip-corners);
+}
+
+.details h2 {
+  margin-bottom: 12px;
+  font-size: 1.6rem;
+}
+
+.details section {
+  margin-bottom: 36px;
+}
+
+.details section p {
+  max-width: 34rem;
+  font-size: 1.14rem;
+}
+
+.details li + li {
+  margin-top: 16px;
+}
+
+.details li a {
+  font-size: 1.14rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+
+.site {
+  overflow-wrap: anywhere;
+}
+
+.back,
+.site {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 10px 24px;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.back:hover,
+.site:hover {
+  background: var(--green);
+}
+
+@media (max-width: 980px) {
+  .tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tools > p {
+    line-height: inherit;
+    text-align: left;
+  }
+}
+
+@media (max-width: 860px) {
+  .profileLayout {
+    grid-template-columns: minmax(0, 27rem);
+    justify-content: center;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .group ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
+  }
+}
