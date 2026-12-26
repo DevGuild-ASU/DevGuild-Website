@@ -1,7 +1,7 @@
 // @ts-check
 
 import { useEffect, useRef, useState } from 'react';
-import { photo } from '../data/guild.js';
+import { GUILD_NAME, photo } from '../data/guild.js';
 import { useReducedMotion } from '../hooks/useReducedMotion.js';
 import { createSwarm } from '../swarm/renderer.js';
 import { buildShapes, KALIBO } from '../swarm/shapes.js';
@@ -170,6 +170,7 @@ export default function Hero() {
 
         <div className={styles.copy}>
           <h1 id="motto" className={styles.motto}>
+            <span className={styles.name}>{GUILD_NAME}</span>{' '}
             {WORDS.map(({ word }, i) => (
               <span key={word} className={active === 0 || active === i + 1 ? styles.lit : styles.dim}>
                 <span className={active === i + 1 ? styles.marked : ''}>{word}.</span>{' '}

@@ -23,6 +23,8 @@ const write = async (/** @type {string} */ file, /** @type {string} */ text) => 
   await writeFile(url, text);
 };
 
+const ALTERNATE_NAMES = ['DevGuild', 'ASU DevGuild', 'Aklan State University Developers’ Guild'];
+
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -30,7 +32,7 @@ const structuredData = {
       '@type': 'Organization',
       '@id': `${siteUrl}/#organization`,
       name: GUILD_NAME,
-      alternateName: ['DevGuild', 'ASU DevGuild', 'Aklan State University Developers’ Guild'],
+      alternateName: ALTERNATE_NAMES,
       url: `${siteUrl}/`,
       logo: `${siteUrl}/photos/logo-256.webp`,
       sameAs: [FACEBOOK_URL],
@@ -41,7 +43,10 @@ const structuredData = {
       '@type': 'WebSite',
       '@id': `${siteUrl}/#website`,
       name: GUILD_NAME,
-      url: `${siteUrl}/`,
+      alternateName: ALTERNATE_NAMES,
+      // Google reads the site name and the icon only from the home page of the domain.
+      // The repository devguild-asu.github.io has that page, and it forwards to this site.
+      url: new URL('/', siteUrl).href,
       publisher: { '@id': `${siteUrl}/#organization` },
     },
   ],
