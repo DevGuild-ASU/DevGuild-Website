@@ -160,8 +160,24 @@ const toUnit = (/** @type {number[]} */ [x, y]) => [(x / RES) * 2 - 1, 1 - (y / 
 /** Kalibo in shape space, for the marker and its label. */
 export const KALIBO = /** @type {[number, number, number]} */ ([...toUnit(MAP(122.367, 11.695)), 0.38]);
 
+/** @type {Map<number, Promise<Shape[]>>} */
+const built = new Map();
+
+/** Makes the shapes once for each count. @param {number} count @returns {Promise<Shape[]>} */
+export function buildShapes(count) {
+  let shapes = built.get(count);
+  if (!shapes) {
+    shapes = makeShapes(count).catch((error) => {
+      built.delete(count);
+      throw error;
+    });
+    built.set(count, shapes);
+  }
+  return shapes;
+}
+
 /** @param {number} count @returns {Promise<Shape[]>} */
-export async function buildShapes(count) {
+async function makeShapes(count) {
   const bull = await loadImage(BULL_MASK);
 
   const bullMask = rasterize((ctx) => ctx.drawImage(bull, 0, 0, RES, RES));

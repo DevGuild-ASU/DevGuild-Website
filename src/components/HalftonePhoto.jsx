@@ -68,7 +68,7 @@ function createPrint(canvas, image) {
   const at = (/** @type {string} */ name) => gl.getUniformLocation(program, name);
   const spots = { size: at('size'), crop: at('crop'), pointer: at('pointer'), reveal: at('reveal'), lens: at('lens'), cell: at('cell') };
 
-  return (/** @type {{ reveal: number, lens: number, x: number, y: number }} */ state) => {
+  const draw = (/** @type {{ reveal: number, lens: number, x: number, y: number }} */ state) => {
     const ratio = Math.min(2, window.devicePixelRatio || 1);
     const width = Math.round(canvas.clientWidth * ratio);
     const height = Math.round(canvas.clientHeight * ratio);
@@ -87,6 +87,9 @@ function createPrint(canvas, image) {
     gl.uniform1f(spots.cell, 7 * ratio);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
+  // Browsers allow only a few contexts. Give this one back when the photo goes.
+  const release = () => gl.getExtension('WEBGL_lose_context')?.loseContext();
+  return { draw, release };
 }
 
 /** @param {{ src: string, alt: string, className?: string }} props */
@@ -104,6 +107,7 @@ export default function HalftonePhoto({ src, alt, className = '' }) {
     const state = { reveal: 0, lens: 0, x: 0.5, y: 0.5 };
     let wantLens = 0;
     let inView = false;
+    let near = false;
     let frame = 0;
     let previous = 0;
     /** @type {ReturnType<typeof createPrint>} */
@@ -117,7 +121,7 @@ export default function HalftonePhoto({ src, alt, className = '' }) {
       if (inView) state.reveal = Math.min(1, state.reveal + step / 1.3);
       state.lens += (wantLens - state.lens) * (1 - Math.exp(-step * 9));
       if (!wantLens && state.lens < 0.01) state.lens = 0;
-      print(state);
+      print.draw(state);
       // At rest, show the real photo and stop.
       const resting = state.reveal === 1 && state.lens === 0 && !wantLens;
       canvas.style.visibility = resting ? 'hidden' : 'visible';
@@ -128,7 +132,9 @@ export default function HalftonePhoto({ src, alt, className = '' }) {
       frame ||= requestAnimationFrame(render);
     };
 
+    // A context and a texture cost time, so make them only for a photo near the screen.
     const start = () => {
+      if (!near || print || !image.complete || !image.naturalWidth) return;
       try {
         print = createPrint(canvas, image);
       } catch {
@@ -136,8 +142,18 @@ export default function HalftonePhoto({ src, alt, className = '' }) {
       }
       wake();
     };
-    if (image.complete && image.naturalWidth) start();
-    else image.addEventListener('load', start, { once: true });
+    image.addEventListener('load', start);
+
+    const nearby = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        near = true;
+        nearby.disconnect();
+        start();
+      },
+      { rootMargin: '200px' },
+    );
+    nearby.observe(frameBox);
 
     const watcher = new IntersectionObserver(
       ([entry]) => {
@@ -165,6 +181,8 @@ export default function HalftonePhoto({ src, alt, className = '' }) {
     return () => {
       cancelAnimationFrame(frame);
       watcher.disconnect();
+      nearby.disconnect();
+      print?.release();
       image.removeEventListener('load', start);
       frameBox.removeEventListener('pointermove', move);
       frameBox.removeEventListener('pointerleave', leave);
@@ -174,7 +192,8 @@ export default function HalftonePhoto({ src, alt, className = '' }) {
   return (
     <div className={`${styles.photo} ${className}`}>
       <img ref={imageRef} src={src} alt={alt} loading="lazy" />
-      <canvas ref={canvasRef} aria-hidden="true" />
+      {/* A released context cannot come back, so each run gets a new canvas. */}
+      <canvas key={`${src}|${still}`} ref={canvasRef} aria-hidden="true" />
     </div>
   );
 }
