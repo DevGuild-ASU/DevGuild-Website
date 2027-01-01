@@ -7,11 +7,11 @@ import styles from './Album.module.css';
 export default function Album() {
   // Oldest first
   const libraryItems = [
-    { src: 'featured-cover-3.jpg', alt: 'Finalist poster of The Vibe Coders 67', label: 'Handa360, Top 4 at KomsaiHack, March' },
-    { src: 'featured-cover-2.jpg', alt: 'Finalist poster of team Tabang', label: 'Tabang, Top 6 at KomsaiHack, March' },
+    { src: 'featured-cover-3.webp', alt: 'Finalist poster of The Vibe Coders 67', label: 'Handa360, Top 4 at KomsaiHack, March' },
+    { src: 'featured-cover-2.webp', alt: 'Finalist poster of team Tabang', label: 'Tabang, Top 6 at KomsaiHack, March' },
     { src: 'events/gasup.webp', alt: 'The five members of GasUp365 answer questions on stage', label: 'GasUp365 at Ready, Spark, Charge, May' },
     { src: 'first-meeting.webp', alt: 'Members sit in a circle outdoors at the first meeting of the Guild', label: 'Our first meeting, before accreditation, August' },
-    { src: 'aquanons/ai-fest-team.jpg', alt: 'The Aquanons team in front of the AI Fest banner', label: 'Aquanons, 2nd place at AI Fest, August' },
+    { src: 'aquanons/ai-fest-team.webp', alt: 'The Aquanons team in front of the AI Fest banner', label: 'Aquanons, 2nd place at AI Fest, August' },
     { src: 'events/aspire.webp', alt: 'The Aquanons team holds its certificate at the ASPIRE Demo Day', label: 'AqOne, most innovative at DTI ASPIRE, September' },
     { src: 'events/csfest.webp', alt: 'The Poultri team holds its certificates at CS-Fest', label: 'Poultri, 3rd place at CS-Fest 2.0, September' },
     { src: 'home-technest.webp', alt: 'Guild teams, faculty and DOST guests in front of the TechNest sign', label: 'Guild teams with DOST at TechNest Aklan, October' },
@@ -32,15 +32,15 @@ export default function Album() {
   ];
 
   const aquanonsSlides = [
-    { src: `${import.meta.env.BASE_URL}photos/aquanons/team-laptop.jpg`, alt: 'Aquanons team presenting the AqOne project on a laptop' },
-    { src: `${import.meta.env.BASE_URL}photos/aquanons/team-collaboration.jpg`, alt: 'Aquanons team collaborating during AI Fest 2026' },
-    { src: `${import.meta.env.BASE_URL}photos/aquanons/doreen-presentation.jpg`, alt: 'Aquanons team member presenting on stage' },
-    { src: `${import.meta.env.BASE_URL}photos/aquanons/team-demo.jpg`, alt: 'Aquanons team demonstrating their project' },
-    { src: `${import.meta.env.BASE_URL}photos/aquanons/team-pitch.jpg`, alt: 'Aquanons team pitching at AI Fest 2026' },
-    { src: `${import.meta.env.BASE_URL}photos/aquanons/ai-fest-selfie.jpg`, alt: 'Aquanons team selfie at AI Fest 2026' },
-    { src: `${import.meta.env.BASE_URL}photos/aquanons/ai-fest-team.jpg`, alt: 'Aquanons team at the AI Fest venue' },
-    { src: `${import.meta.env.BASE_URL}photos/aquanons/team-portrait.jpg`, alt: 'Aquanons team portrait' },
-    { src: `${import.meta.env.BASE_URL}photos/aquanons/project-poster.jpg`, alt: 'Aquanons project poster at AI Fest 2026' },
+    { src: `${import.meta.env.BASE_URL}photos/aquanons/team-laptop.webp`, alt: 'Aquanons team presenting the AqOne project on a laptop' },
+    { src: `${import.meta.env.BASE_URL}photos/aquanons/team-collaboration.webp`, alt: 'Aquanons team collaborating during AI Fest 2026' },
+    { src: `${import.meta.env.BASE_URL}photos/aquanons/doreen-presentation.webp`, alt: 'Aquanons team member presenting on stage' },
+    { src: `${import.meta.env.BASE_URL}photos/aquanons/team-demo.webp`, alt: 'Aquanons team demonstrating their project' },
+    { src: `${import.meta.env.BASE_URL}photos/aquanons/team-pitch.webp`, alt: 'Aquanons team pitching at AI Fest 2026' },
+    { src: `${import.meta.env.BASE_URL}photos/aquanons/ai-fest-selfie.webp`, alt: 'Aquanons team selfie at AI Fest 2026' },
+    { src: `${import.meta.env.BASE_URL}photos/aquanons/ai-fest-team.webp`, alt: 'Aquanons team at the AI Fest venue' },
+    { src: `${import.meta.env.BASE_URL}photos/aquanons/team-portrait.webp`, alt: 'Aquanons team portrait' },
+    { src: `${import.meta.env.BASE_URL}photos/aquanons/project-poster.webp`, alt: 'Aquanons project poster at AI Fest 2026' },
     { src: photo('events/aspire-pod.webp'), alt: 'A member shows the AqOne boat device at the ASPIRE Demo Day' },
     { src: photo('events/aspire-whiteboard.webp'), alt: 'A member explains AqOne on a whiteboard at the ASPIRE Demo Day' },
     { src: photo('events/slingshot-close.webp'), alt: 'A member speaks about fishers during the AqOne pitch at DTI Online Slingshot' },
@@ -49,16 +49,16 @@ export default function Album() {
   ];
 
   const tabangSlides = [
-    { src: `${import.meta.env.BASE_URL}photos/tabang/presentation.jpg`, alt: 'Tabang project presentation at Komsai HackReady 2026' },
-    { src: `${import.meta.env.BASE_URL}photos/tabang/team-discussion.jpg`, alt: 'Tabang team discussing their project' },
-    { src: `${import.meta.env.BASE_URL}photos/tabang/team-session.jpg`, alt: 'Tabang team attending a hackathon session' },
-    { src: `${import.meta.env.BASE_URL}photos/tabang/finalists.jpg`, alt: 'Tabang team finalists at Komsai HackReady 2026' }
+    { src: `${import.meta.env.BASE_URL}photos/tabang/presentation.webp`, alt: 'Tabang project presentation at Komsai HackReady 2026' },
+    { src: `${import.meta.env.BASE_URL}photos/tabang/team-discussion.webp`, alt: 'Tabang team discussing their project' },
+    { src: `${import.meta.env.BASE_URL}photos/tabang/team-session.webp`, alt: 'Tabang team attending a hackathon session' },
+    { src: photo('featured-cover-2.webp'), alt: 'Tabang team finalists at Komsai HackReady 2026' }
   ];
 
   const handaSlides = [
-    { src: `${import.meta.env.BASE_URL}photos/handa/vibe-coders.jpg`, alt: 'Handa360 event presentation with The Vibe Coders 67' },
-    { src: `${import.meta.env.BASE_URL}photos/handa/question-and-answer.jpg`, alt: 'Handa360 question and answer session' },
-    { src: `${import.meta.env.BASE_URL}photos/handa/handa-presentation.jpg`, alt: 'Handa360 disaster preparedness presentation' }
+    { src: `${import.meta.env.BASE_URL}photos/handa/vibe-coders.webp`, alt: 'Handa360 event presentation with The Vibe Coders 67' },
+    { src: `${import.meta.env.BASE_URL}photos/handa/question-and-answer.webp`, alt: 'Handa360 question and answer session' },
+    { src: `${import.meta.env.BASE_URL}photos/handa/handa-presentation.webp`, alt: 'Handa360 disaster preparedness presentation' }
   ];
 
   return (

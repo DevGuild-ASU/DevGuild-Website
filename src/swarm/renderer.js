@@ -160,6 +160,7 @@ export function createSwarm(canvas, shapes) {
         gl.deleteBuffer(pair.color);
       }
       gl.deleteProgram(program);
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
     },
   };
 }

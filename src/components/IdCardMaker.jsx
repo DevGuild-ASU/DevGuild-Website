@@ -39,13 +39,30 @@ export default function IdCardMaker() {
   const [portrait, setPortrait] = useState(/** @type {ImageBitmap | null} */ (null));
   const [art, setArt] = useState(/** @type {{ crest: CanvasImageSource | null, bull: CanvasImageSource | null }} */ ({ crest: null, bull: null }));
   const [note, setNote] = useState('');
+  const [near, setNear] = useState(false);
   const still = useReducedMotion();
+  const sectionRef = useRef(/** @type {HTMLElement | null} */ (null));
   const canvasRef = useRef(/** @type {HTMLCanvasElement | null} */ (null));
   const cardRef = useRef(/** @type {HTMLDivElement | null} */ (null));
   const strapRef = useRef(/** @type {SVGPathElement | null} */ (null));
   const stageRef = useRef(/** @type {HTMLDivElement | null} */ (null));
 
+  // The art is work that a visitor far from the card does not need yet.
   useEffect(() => {
+    const watcher = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        watcher.disconnect();
+      },
+      { rootMargin: '400px' },
+    );
+    if (sectionRef.current) watcher.observe(sectionRef.current);
+    return () => watcher.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!near) return;
     let ended = false;
     Promise.allSettled([
       load(photo('logo-256.webp')),
@@ -62,11 +79,11 @@ export default function IdCardMaker() {
     return () => {
       ended = true;
     };
-  }, []);
+  }, [near]);
 
   useEffect(() => {
-    if (canvasRef.current) drawCard(canvasRef.current, { name, craft, portrait, ...art });
-  }, [name, craft, portrait, art]);
+    if (near && canvasRef.current) drawCard(canvasRef.current, { name, craft, portrait, ...art });
+  }, [near, name, craft, portrait, art]);
 
   // The card hangs from a strap. A spring pulls it to rest, and the pointer
   // can drag it. The tilt follows the speed.
@@ -209,7 +226,7 @@ export default function IdCardMaker() {
   };
 
   return (
-    <section className={styles.section} id="card" aria-labelledby="card-title">
+    <section ref={sectionRef} className={styles.section} id="card" aria-labelledby="card-title">
       <div className={`container ${styles.layout}`}>
         <div className={styles.form}>
           <h2 id="card-title">See your name on a Guild card</h2>

@@ -164,7 +164,7 @@ export default function Hero() {
   return (
     <section ref={track} className={`${styles.track} ${still ? styles.still : ''}`} aria-labelledby="motto">
       <div className={styles.stage}>
-        <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" hidden={failed} />
+        <canvas key={String(still)} ref={canvasRef} className={styles.canvas} aria-hidden="true" hidden={failed} />
         {failed && <img className={styles.crest} src={photo('logo-256.webp')} alt="" width="256" height="256" />}
         <span ref={label} className={styles.place} aria-hidden="true">Kalibo</span>
 
