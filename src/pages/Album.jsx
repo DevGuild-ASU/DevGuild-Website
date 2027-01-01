@@ -52,7 +52,7 @@ export default function Album() {
     { src: `${import.meta.env.BASE_URL}photos/tabang/presentation.jpg`, alt: 'Tabang project presentation at Komsai HackReady 2026' },
     { src: `${import.meta.env.BASE_URL}photos/tabang/team-discussion.jpg`, alt: 'Tabang team discussing their project' },
     { src: `${import.meta.env.BASE_URL}photos/tabang/team-session.jpg`, alt: 'Tabang team attending a hackathon session' },
-    { src: `${import.meta.env.BASE_URL}photos/tabang/finalists.jpg`, alt: 'Tabang team finalists at Komsai HackReady 2026' }
+    { src: photo('featured-cover-2.jpg'), alt: 'Tabang team finalists at Komsai HackReady 2026' }
   ];
 
   const handaSlides = [

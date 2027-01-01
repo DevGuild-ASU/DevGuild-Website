@@ -32,6 +32,11 @@ export default function Slider({
   const touchStartXRef = useRef(0);
   const totalSlides = slides.length;
 
+  // Only this slide and its two neighbours get a picture. One that was loaded stays loaded.
+  const near = [-1, 0, 1].map((step) => (currentIndex + step + totalSlides) % totalSlides);
+  const [loaded, setLoaded] = useState(() => new Set(near));
+  if (near.some((index) => !loaded.has(index))) setLoaded(new Set([...loaded, ...near]));
+
   const goToNext = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % totalSlides);
   }, [totalSlides]);
@@ -115,10 +120,10 @@ export default function Slider({
               aria-hidden={!isActive}
             >
               <img
-                src={src}
+                src={loaded.has(index) ? src : undefined}
                 alt={alt}
                 className={styles.slideImage}
-                loading={index === 0 ? 'eager' : 'lazy'}
+                loading="lazy"
               />
             </div>
           );
