@@ -8,6 +8,7 @@
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir .prerender --logLevel warn && node scripts/prerender.js",
     "lint": "oxlint",
     "preview": "vite preview",
+    "test": "node --test tests/photos.test.js",
     "qr": "node scripts/qr.js"
   },
   "dependencies": {
