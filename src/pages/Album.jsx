@@ -112,7 +112,7 @@ export default function Album() {
           ))}
         </ul>
         <p className={styles.credit}>
-          Group photo: ASU Intellectual Property Management Office. We blurred the screens to protect the work of the teams.
+          Photos: ASU Intellectual Property Management Office. We blurred the screens to protect the work of the teams.
         </p>
       </section>
 
