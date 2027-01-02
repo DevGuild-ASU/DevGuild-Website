@@ -79,6 +79,27 @@ export default function Album() {
         </div>
       </section>
 
+      {/* ── PATENT TRAINING ───────────────────────────────────── */}
+      <section className={styles.projectAlbumSection} id="patent-training" aria-labelledby="patent-training-title">
+        <div className={styles.albumHeading}>
+          <h2 id="patent-training-title">Patent training at TechNest</h2>
+        </div>
+        <img
+          className={styles.wide}
+          src={photo('events/ip-training.webp')}
+          alt="Guild members and the training team stand in front of a screen with the title Prior Art Search and Patent Drafting."
+          width="1600"
+          height="636"
+          loading="lazy"
+        />
+        <p className={styles.story}>
+          On November 12 and 13, 2026, our members learned how to protect the software that they build. The training
+          covered intellectual property, prior art search and patent drafting for computer inventions. The ASU
+          Intellectual Property Management Office held it at TechNest in Kalibo.
+        </p>
+        <p className={styles.credit}>Photo: ASU Intellectual Property Management Office.</p>
+      </section>
+
       {/* ── BOOTH VIDEO ───────────────────────────────────────── */}
       <section className={styles.projectAlbumSection} id="booth" aria-labelledby="booth-album-title">
         <div className={styles.albumHeading}>

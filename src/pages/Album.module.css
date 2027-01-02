@@ -89,6 +89,18 @@
   
 }
 
+.wide {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.story {
+  max-width: 44rem;
+  margin-top: 20px;
+  font-size: 1.14rem;
+}
+
 .credit {
   margin-top: 14px;
   color: var(--color-muted);
