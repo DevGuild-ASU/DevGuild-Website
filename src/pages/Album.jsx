@@ -25,6 +25,12 @@ export default function Album() {
     { src: 'events/slingshot-group.webp', alt: 'Members, their coach and other startup founders in front of the Online Slingshot banner', label: 'Aklan startups at DTI Online Slingshot Region 6, October' },
   ];
 
+  const trainingPhotos = [
+    { src: 'events/ip-training-1.webp', alt: 'Four members stand at a desk. One member points to the screen on the wall.' },
+    { src: 'events/ip-training-2.webp', alt: 'A member explains a project next to the screen, with the team around a laptop.' },
+    { src: 'events/ip-training-3.webp', alt: 'A member works on a laptop while two members look at the screen on the wall.' },
+  ];
+
   const gasupSlides = [
     { src: photo('events/gasup-stage.webp'), alt: 'The GasUp365 team in front of the Ready, Spark, Charge screen' },
     { src: photo('events/gasup-work.webp'), alt: 'The GasUp365 team at its table with laptops during the hackathon' },
@@ -95,9 +101,19 @@ export default function Album() {
         <p className={styles.story}>
           On November 12 and 13, 2026, our members learned how to protect the software that they build. The training
           covered intellectual property, prior art search and patent drafting for computer inventions. The ASU
-          Intellectual Property Management Office held it at TechNest in Kalibo.
+          Intellectual Property Management Office held it at TechNest in Kalibo. Our teams
+          also presented their projects.
         </p>
-        <p className={styles.credit}>Photo: ASU Intellectual Property Management Office.</p>
+        <ul className={styles.trio}>
+          {trainingPhotos.map(({ src, alt }) => (
+            <li key={src}>
+              <img className={styles.wide} src={photo(src)} alt={alt} width="1200" height="900" loading="lazy" />
+            </li>
+          ))}
+        </ul>
+        <p className={styles.credit}>
+          Group photo: ASU Intellectual Property Management Office. We blurred the screens to protect the work of the teams.
+        </p>
       </section>
 
       {/* ── BOOTH VIDEO ───────────────────────────────────────── */}
